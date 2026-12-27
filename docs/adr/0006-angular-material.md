@@ -1,6 +1,6 @@
 # ADR 0006: Draw fields with Angular Material
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-27
 
 ## Context
