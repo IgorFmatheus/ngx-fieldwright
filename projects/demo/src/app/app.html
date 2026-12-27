@@ -1,0 +1,71 @@
+<mat-toolbar class="toolbar">
+  <h1>ngx-fieldwright</h1>
+  <span class="tagline">Accessible, validated forms from a JSON definition</span>
+</mat-toolbar>
+
+<main class="panes">
+  <section class="pane editor" aria-labelledby="editor-title">
+    <div class="pane-header">
+      <h2 id="editor-title">Definition</h2>
+      <div class="examples" role="group" aria-label="Examples">
+        @for (example of examples; track example.id) {
+          <button mat-stroked-button type="button" (click)="load(example.definition)">
+            {{ example.title }}
+          </button>
+        }
+      </div>
+    </div>
+    <label class="editor-label" for="definition">Definition (JSON)</label>
+    <textarea
+      id="definition"
+      class="json"
+      spellcheck="false"
+      aria-describedby="issues"
+      [value]="store.text()"
+      (input)="edit($event)"
+    ></textarea>
+    <div id="issues" class="issues" role="status" aria-live="polite">
+      @if (store.valid()) {
+        <p class="valid">Valid definition</p>
+      } @else {
+        <p class="invalid">
+          {{ store.issues().length }} {{ store.issues().length === 1 ? 'issue' : 'issues' }}
+        </p>
+        <ul>
+          @for (issue of store.issues(); track $index) {
+            <li>
+              @if (issue.path) {
+                <code>{{ issue.path }}</code>
+              }
+              {{ issue.message }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </section>
+
+  <section class="pane preview" aria-labelledby="preview-title">
+    <div class="pane-header">
+      <h2 id="preview-title">Preview</h2>
+      @if (!store.valid() && compiled()) {
+        <span class="stale" role="status">Out of date: showing the last valid definition</span>
+      }
+    </div>
+    @if (compiled(); as compiled) {
+      <fw-form [form]="compiled" (submitted)="submitted.set($event)">
+        <div class="actions">
+          <button mat-flat-button type="submit">Submit</button>
+        </div>
+      </fw-form>
+      <h3>Model</h3>
+      <pre class="model">{{ compiled.model() | json }}</pre>
+      @if (submitted(); as value) {
+        <h3>Submitted value</h3>
+        <pre class="submitted" aria-live="polite">{{ value | json }}</pre>
+      }
+    } @else {
+      <p>Fix the definition to see the form.</p>
+    }
+  </section>
+</main>

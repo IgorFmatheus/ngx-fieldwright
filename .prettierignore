@@ -1,0 +1,11 @@
+dist
+coverage
+node_modules
+pnpm-lock.yaml
+.angular
+test-results
+playwright-report
+blob-report
+.claude/skills
+.agents
+openspec/changes/archive
