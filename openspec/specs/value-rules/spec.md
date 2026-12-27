@@ -22,7 +22,7 @@ The engine SHALL build the initial value of a form from a valid definition. The 
 
 ### Requirement: Value rules are checked against the current value
 
-The engine SHALL check each field's value rules whenever the field's value changes, and report an error for every rule the current value breaks. A field whose value is empty (an empty string, or null) SHALL report no value-rule error. A checkbox is never empty: `false` is a value.
+The engine SHALL check each field's value rules whenever the field's value changes, and report an error for every rule the current value breaks. A field whose value is empty (an empty or whitespace-only string, or null) SHALL report no value-rule error. A checkbox is never empty for value rules: `false` is a value. A hidden field SHALL report no value-rule error.
 
 #### Scenario: A broken rule reports an error
 
@@ -38,6 +38,11 @@ The engine SHALL check each field's value rules whenever the field's value chang
 
 - **WHEN** a text field with `{ "op": "minLength", "value": 3 }` and `{ "op": "format", "value": "email" }` is empty
 - **THEN** the field reports no error
+
+#### Scenario: A whitespace-only field reports no value rule
+
+- **WHEN** the same field holds " "
+- **THEN** the field reports no value-rule error
 
 #### Scenario: Fields inside groups are checked
 
@@ -295,7 +300,7 @@ Messages SHALL replace `{label}` with the field label and `{value}` with the rul
 
 ### Requirement: Conditional rules
 
-A rule with `when` SHALL apply only while its condition holds; otherwise it reports nothing. A condition compares another field's current value with the same operator logic as value rules, and `all` and `any` combine conditions. A field whose value is empty SHALL never satisfy a comparison, including `notEquals` and `notIn`. Field references resolve as in the definition contract: a plain name to the nearest field with that name, a dotted path from the root.
+A rule with `when` SHALL apply only while its condition holds; otherwise it reports nothing. A condition compares another field's value with the value-rule operators, `is` reads another field's visible or required state, and `all` and `any` combine conditions. A field whose value is empty, or that is hidden, SHALL never satisfy a comparison, including `notEquals` and `notIn`. References resolve as in the definition contract.
 
 #### Scenario: The condition holds
 
@@ -320,6 +325,11 @@ A rule with `when` SHALL apply only while its condition holds; otherwise it repo
 #### Scenario: An empty field never satisfies a condition
 
 - **WHEN** a rule's `when` is `{ "field": "personType", "op": "notEquals", "value": "company" }` and `personType` is empty
+- **THEN** the rule does not apply
+
+#### Scenario: A hidden field never satisfies a condition
+
+- **WHEN** a rule's `when` is `{ "field": "personType", "op": "equals", "value": "company" }`, `personType` holds "company" but is hidden
 - **THEN** the rule does not apply
 
 ### Requirement: Today is supplied by the application
