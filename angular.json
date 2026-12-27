@@ -16,7 +16,8 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/engine/tsconfig.lib.json"
+            "tsConfig": "projects/engine/tsconfig.lib.json",
+            "allowedNonPeerDependencies": ["zod"]
           },
           "configurations": {
             "production": {},

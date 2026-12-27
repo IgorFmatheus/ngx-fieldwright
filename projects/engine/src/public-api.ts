@@ -2,4 +2,4 @@
  * Public API Surface of ngx-fieldwright
  */
 
-export * from './lib/ngx-fieldwright';
+export * from './lib/definition';

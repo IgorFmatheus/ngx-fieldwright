@@ -8,5 +8,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }
