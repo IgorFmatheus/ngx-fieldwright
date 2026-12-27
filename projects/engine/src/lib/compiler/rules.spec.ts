@@ -221,6 +221,7 @@ describe('acceptance and age (3.7)', () => {
 describe('empty values (3.8)', () => {
   it.each([
     ['text', ''],
+    ['text', '   '],
     ['number', null],
     ['select', null],
     ['date', ''],
@@ -231,7 +232,7 @@ describe('empty values (3.8)', () => {
   });
 
   it.each([
-    ['text', ' '],
+    ['text', ' a '],
     ['number', 0],
     ['select', 0],
     ['select', ''],

@@ -53,6 +53,7 @@ export const DEFAULT_MESSAGES = {
   maxDecimals: '{label} can have at most {value} decimal places',
   multipleOf: '{label} must be a multiple of {value}',
   accepted: 'You must accept {label}',
+  required: '{label} is required',
   format: {
     email: '{label} is not a valid email address',
     phone: '{label} must be a phone number starting with + and the country code',
@@ -70,6 +71,7 @@ export const DEFAULT_MESSAGES = {
   today: Record<Exclude<ComparisonOp, 'between'>, string>;
   checkbox: Record<'checked' | 'unchecked', string>;
   format: Record<Format, string>;
+  required: string;
 } & Record<Exclude<ValueOp, ComparisonOp | 'format'>, string>;
 
 /** How a format reads inside a message, for `{value}`. */

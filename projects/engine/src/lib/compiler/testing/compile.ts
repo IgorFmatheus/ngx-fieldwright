@@ -1,6 +1,6 @@
 import { Injector, signal, type WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { FieldTree } from '@angular/forms/signals';
+import type { FieldState, FieldTree } from '@angular/forms/signals';
 
 import { parseDefinition } from '../../definition/parse-definition';
 import type { FormDefinition } from '../../definition/schema/definition.schema';
@@ -29,6 +29,8 @@ export interface TestForm {
   set(path: string, value: FieldValue): TestForm;
   messages(path: string): string[];
   errors(path: string): readonly unknown[];
+  /** The Signal Forms state of a field: hidden(), required(), valid() and so on. */
+  state(path: string): FieldState<FieldValue>;
 }
 
 /** Builds a form from a definition, with today 2026-12-27 unless the options say otherwise. */
@@ -58,6 +60,7 @@ export function compile(input: unknown, options: Partial<CompileOptions> = {}): 
       return testForm;
     },
     errors: (path) => fieldAt(path)().errors(),
+    state: (path) => fieldAt(path)(),
     messages: (path) =>
       fieldAt(path)()
         .errors()

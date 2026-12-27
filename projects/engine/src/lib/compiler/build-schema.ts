@@ -1,6 +1,10 @@
 import type { Signal } from '@angular/core';
 import {
+  hidden,
+  required,
+  requiredError,
   validate,
+  type FieldContext,
   type SchemaFn,
   type SchemaPath,
   type ValidationError,
@@ -14,13 +18,12 @@ import type { ValueRule } from '../definition/schema/rule.schema';
 import {
   compileCondition,
   evaluateCondition,
-  staticFieldStates,
   type CompiledCondition,
-  type FieldStates,
+  type ConditionContext,
 } from './conditions';
-import { defaultTemplate, interpolate, ValueFormatter } from './messages';
+import { DEFAULT_MESSAGES, defaultTemplate, interpolate, ValueFormatter } from './messages';
 import { holds } from './rules/compare';
-import { isEmptyValue, type FieldValue, type FormValue } from './values';
+import { isEmptyValue, isMissing, type FieldValue, type FormValue } from './values';
 
 /** A validator the application registers by name; a rule refers to it with `{ "validator": name }`. */
 export interface NamedValidator {
@@ -73,6 +76,29 @@ interface CompiledField {
   readonly kind: ValueField['kind'];
   readonly rules: readonly CompiledRule[];
 }
+
+/** Visibility of any field, groups included. */
+interface CompiledVisibility {
+  readonly path: string;
+  readonly visibleWhen: CompiledCondition;
+}
+
+/** The required rule of a value field. */
+interface CompiledRequired {
+  readonly path: string;
+  readonly kind: ValueField['kind'];
+  readonly message: string;
+  readonly always: boolean;
+  readonly when?: CompiledCondition;
+}
+
+/** Angular's own required check: these values are empty for it, so it reports them itself. */
+const nativelyEmpty = (value: unknown): boolean =>
+  value === '' ||
+  value === false ||
+  value === null ||
+  value === undefined ||
+  (typeof value === 'number' && !Number.isFinite(value));
 
 function compileRule(
   entry: IndexedField & { field: ValueField },
@@ -136,8 +162,10 @@ function pathAt(root: SchemaPath<FormValue>, path: string): SchemaPath<FieldValu
 }
 
 /**
- * A Signal Forms schema that checks every value field's rules (RF-03). Each field gets one
- * validator that runs its rules in definition order and reports one `RuleError` per failure.
+ * A Signal Forms schema for a definition. `visibleWhen` becomes `hidden()` (a hidden group hides
+ * its fields, and hidden fields are not validated); `required` and `requiredWhen` become
+ * `required()`, never true for a hidden field (RF-04). Each value field gets one validator that
+ * runs its value rules in definition order and reports one `RuleError` per failure (RF-03).
  * Throws when the definition names a validator the options do not register.
  */
 export function buildSchema(
@@ -153,17 +181,33 @@ export function buildSchema(
 
   const { index } = buildFieldIndex(definition);
   const formatter = new ValueFormatter(options.locale ?? 'en-US');
-  const states: FieldStates = staticFieldStates(index);
   const today =
     typeof options.today === 'string' ? ((() => options.today) as () => string) : options.today;
 
   const fields: CompiledField[] = [];
+  const visibility: CompiledVisibility[] = [];
+  const requirements: CompiledRequired[] = [];
   for (const entry of index.all) {
     const { field } = entry;
-    if (field.kind === 'group' || !field.rules?.length) continue;
-    const valueEntry = entry as IndexedField & { field: ValueField };
     const compile = (condition: NonNullable<ValueRule['when']>) =>
       compileCondition(condition, index, entry.scope);
+    if (field.visibleWhen) {
+      visibility.push({ path: entry.path, visibleWhen: compile(field.visibleWhen) });
+    }
+    if (field.kind === 'group') continue;
+
+    if (field.required === true || field.requiredWhen) {
+      requirements.push({
+        path: entry.path,
+        kind: field.kind,
+        message: interpolate(field.requiredMessage ?? DEFAULT_MESSAGES.required, field.label, ''),
+        always: field.required === true,
+        when: field.requiredWhen ? compile(field.requiredWhen) : undefined,
+      });
+    }
+
+    if (!field.rules?.length) continue;
+    const valueEntry = entry as IndexedField & { field: ValueField };
     const rules = field.rules
       .map((rule, i) => compileRule(valueEntry, rule, i, compile, options, formatter))
       .filter((rule): rule is CompiledRule => rule !== null);
@@ -171,20 +215,51 @@ export function buildSchema(
   }
 
   return (root) => {
+    /** What conditions read inside one field's logic: values and states of the live form. */
+    const contextOf = (context: FieldContext<FieldValue>): ConditionContext => ({
+      valueOf: (path) => context.valueOf(pathAt(root, path)),
+      states: {
+        isVisible: (path) => !context.stateOf(pathAt(root, path)).hidden(),
+        // Already false for a hidden field: visibility is folded into the required logic.
+        isRequired: (path) => context.stateOf(pathAt(root, path)).required(),
+      },
+      get today() {
+        return today();
+      },
+    });
+
+    for (const { path, visibleWhen } of visibility) {
+      hidden(pathAt(root, path), {
+        when: (context) => !evaluateCondition(visibleWhen, contextOf(context)),
+      });
+    }
+
+    for (const requirement of requirements) {
+      const isRequired = (context: FieldContext<FieldValue>): boolean =>
+        !context.state.hidden() &&
+        (requirement.always ||
+          (requirement.when !== undefined &&
+            evaluateCondition(requirement.when, contextOf(context))));
+      const target = pathAt(root, requirement.path);
+      required(target, { message: requirement.message, when: isRequired });
+      // Values Angular does not see as empty but the engine does: whitespace-only text and a
+      // date that is not YYYY-MM-DD. One required error per field, never two.
+      validate(target, (context) => {
+        const value = context.value();
+        return !nativelyEmpty(value) && isMissing(requirement.kind, value) && isRequired(context)
+          ? requiredError({ message: requirement.message })
+          : null;
+      });
+    }
+
     for (const field of fields) {
       validate(pathAt(root, field.path), (context) => {
         const value = context.value();
         if (isEmptyValue(field.kind, value)) return [];
-        const conditionContext = {
-          valueOf: (path: string) => context.valueOf(pathAt(root, path)),
-          states,
-          get today() {
-            return today();
-          },
-        };
+        const conditions = contextOf(context);
         const errors: (RuleError & ValidationError.WithoutFieldTree)[] = [];
         for (const rule of field.rules) {
-          if (rule.when && !evaluateCondition(rule.when, conditionContext)) continue;
+          if (rule.when && !evaluateCondition(rule.when, conditions)) continue;
           if (!rule.passes(value, today())) {
             errors.push({ kind: 'fw.rule', message: rule.message, rule: rule.identity });
           }

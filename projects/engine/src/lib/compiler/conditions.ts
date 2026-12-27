@@ -66,7 +66,7 @@ export function compileCondition(
   };
 }
 
-/** Whether a condition holds. A field with an empty value never satisfies a comparison. */
+/** Whether a condition holds. A hidden field, or one with an empty value, never satisfies a comparison. */
 export function evaluateCondition(
   condition: CompiledCondition,
   context: ConditionContext,
@@ -81,22 +81,10 @@ export function evaluateCondition(
         ? context.states.isVisible(condition.path)
         : context.states.isRequired(condition.path);
     case 'compare': {
+      if (!context.states.isVisible(condition.path)) return false;
       const value = context.valueOf(condition.path);
       if (isEmptyValue(condition.kind, value)) return false;
       return holds(condition.kind, condition, value, context.today);
     }
   }
-}
-
-/**
- * Stand-in field states until visibility and required rules exist (RF-04): every field is
- * visible, and a field is required when its `required` is `true`.
- */
-export function staticFieldStates(index: FieldIndex): FieldStates {
-  const required = new Set(
-    index.all
-      .filter((entry) => entry.field.kind !== 'group' && entry.field.required === true)
-      .map((entry) => entry.path),
-  );
-  return { isVisible: () => true, isRequired: (path) => required.has(path) };
 }

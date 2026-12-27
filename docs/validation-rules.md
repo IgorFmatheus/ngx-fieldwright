@@ -75,6 +75,10 @@ See [ADR 0003](adr/0003-conditions-as-data.md).
 - **A hidden or empty field never satisfies a condition.** This also applies to `notEquals`, so an old, invisible value cannot trigger rules.
 - **A composite needs at least two items** and respects the depth limit.
 - **Cycles are rejected before rendering.** The error shows the path, such as `a:visible → b:visible → a:visible`.
+- **Whitespace is empty.** A text holding only spaces counts as empty: it does not satisfy a required field, reports no value rule and never satisfies a condition.
+- **A required checkbox must be checked.** `required` on a checkbox reports "{label} is required" while unchecked. `accepted` does the same with "You must accept {label}"; use it for terms and consents.
+- **`required` and `requiredWhen` together** make the field required when either applies.
+- **A hidden field keeps its value** and is never validated; `toPayload()` leaves it out of the result.
 - **There is no negation operator.** `notEquals` and `notIn` cover the simple cases; `not` is added only if a real case shows up.
 
 ### Test cases for the example
@@ -221,6 +225,7 @@ Without `message`, a failed rule reports one of these. `{value}` is written for 
 | `format` cpf                     | Text                 | {label} is not a valid CPF                                           |
 | `format` cnpj                    | Text                 | {label} is not a valid CNPJ                                          |
 | `format` cep                     | Text                 | {label} is not a valid CEP                                           |
+| `required`, `requiredWhen`       | Any value kind       | {label} is required                                                  |
 | `validator`                      | Any kind             | The message given when the validator was registered                  |
 
 ## Where the message appears

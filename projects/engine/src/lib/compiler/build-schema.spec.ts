@@ -335,6 +335,7 @@ describe('buildSchema', () => {
         createForm(definitionOf(customerSignup), { today: '2026-12-27' }),
       );
       expect(model()).toEqual({ personType: null, companyName: '' });
+      form['personType']().value.set('company');
       form['companyName']().value.set('x'.repeat(121));
       expect(
         form['companyName']()

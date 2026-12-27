@@ -1,7 +1,7 @@
 import { buildFieldIndex } from '../definition/references';
 import type { Condition } from '../definition/schema/condition.schema';
 import { stateTaxId } from '../definition/testing/fixtures';
-import { compileCondition, evaluateCondition, staticFieldStates } from './conditions';
+import { compileCondition, evaluateCondition, type FieldStates } from './conditions';
 import { definitionOf } from './testing/compile';
 
 const definition = definitionOf({
@@ -18,7 +18,18 @@ const definition = definitionOf({
   ],
 });
 const { index } = buildFieldIndex(definition);
-const states = staticFieldStates(index);
+/** Test states: every field visible and optional unless listed. */
+const hiddenPaths = new Set<string>();
+const requiredPaths = new Set<string>();
+const states: FieldStates = {
+  isVisible: (path) => !hiddenPaths.has(path),
+  isRequired: (path) => requiredPaths.has(path),
+};
+
+beforeEach(() => {
+  hiddenPaths.clear();
+  requiredPaths.clear();
+});
 
 /** Evaluates a condition from the root scope against these values. */
 function evaluate(condition: Condition, values: Record<string, unknown>): boolean {
@@ -94,12 +105,30 @@ describe('condition evaluation (5.1)', () => {
     ).toBe(false);
   });
 
-  it('stand-in states: every field is visible, required follows the static required', () => {
+  it('is: visible and is: required read the field states', () => {
     expect(evaluate({ field: 'g', is: 'visible' }, {})).toBe(true);
+    hiddenPaths.add('g');
+    expect(evaluate({ field: 'g', is: 'visible' }, {})).toBe(false);
+    expect(evaluate({ field: 'agree', is: 'required' }, {})).toBe(false);
+    requiredPaths.add('agree');
     expect(evaluate({ field: 'agree', is: 'required' }, {})).toBe(true);
-    expect(evaluate({ field: 'revenue', is: 'required' }, {})).toBe(false);
-    // requiredWhen is not evaluated yet: contractEnd only has requiredWhen.
-    expect(evaluate({ field: 'contractEnd', is: 'required' }, {})).toBe(false);
+  });
+
+  it('a hidden field never satisfies a comparison, whatever its value', () => {
+    hiddenPaths.add('personType');
+    expect(evaluate(company, { personType: 'company' })).toBe(false);
+    expect(
+      evaluate(
+        { field: 'personType', op: 'notEquals', value: 'company' },
+        { personType: 'person' },
+      ),
+    ).toBe(false);
+  });
+
+  it('whitespace-only text is empty for conditions', () => {
+    expect(evaluate({ field: 'g.inner', op: 'notEquals', value: 'x' }, { 'g.inner': '   ' })).toBe(
+      false,
+    );
   });
 
   it('resolves dotted references from the root', () => {

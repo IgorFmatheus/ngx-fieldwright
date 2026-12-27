@@ -55,8 +55,8 @@ describe('buildModel', () => {
   it('builds a form for the documented example (smoke test)', () => {
     const form = compile(customerSignup);
     expect(form.model()).toEqual({ personType: null, companyName: '' });
-    expect(form.set('companyName', 'x'.repeat(121)).messages('companyName')).toEqual([
-      'Use up to 120 characters',
-    ]);
+    expect(
+      form.set('personType', 'company').set('companyName', 'x'.repeat(121)).messages('companyName'),
+    ).toEqual(['Use up to 120 characters']);
   });
 });

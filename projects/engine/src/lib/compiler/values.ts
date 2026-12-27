@@ -24,12 +24,13 @@ export function emptyValue(kind: ValueKind): FieldValue {
 
 /**
  * Whether a value counts as empty for its kind. Empty fields report no value rule and never
- * satisfy a condition. A value of the wrong type counts as empty; a checkbox is never empty.
+ * satisfy a condition. Whitespace-only text and a value of the wrong type count as empty; a
+ * checkbox is never empty, because `false` is an answer.
  */
 export function isEmptyValue(kind: ValueKind, value: unknown): boolean {
   switch (kind) {
     case 'text':
-      return typeof value !== 'string' || value === '';
+      return typeof value !== 'string' || value.trim() === '';
     case 'number':
       return typeof value !== 'number' || !Number.isFinite(value);
     case 'select':
@@ -40,3 +41,10 @@ export function isEmptyValue(kind: ValueKind, value: unknown): boolean {
       return !isIsoDate(value);
   }
 }
+
+/**
+ * Whether a required field is still missing its value: empty as above, and for a checkbox,
+ * unchecked. A required checkbox has to be checked.
+ */
+export const isMissing = (kind: ValueKind, value: unknown): boolean =>
+  kind === 'checkbox' ? value !== true : isEmptyValue(kind, value);
