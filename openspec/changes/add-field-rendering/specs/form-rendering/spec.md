@@ -32,11 +32,11 @@ The form component SHALL render every field of the definition in definition orde
 
 ### Requirement: Dates as text
 
-A date field SHALL store its value as `YYYY-MM-DD` text and show it in the form's locale. An empty or unparseable entry SHALL store an empty value.
+A date field SHALL store its value as `YYYY-MM-DD` text and show it in the application's date locale. An empty or unparseable entry SHALL store an empty value.
 
 #### Scenario: Picking a date
 
-- **WHEN** the user picks 15 January 2026 in a form with locale `en-US`
+- **WHEN** the user picks 15 January 2026 in an application with the date locale `en-US`
 - **THEN** the model holds "2026-01-15" and the box shows 1/15/2026
 
 #### Scenario: Clearing a date

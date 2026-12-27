@@ -38,7 +38,7 @@
   - It dispatches on `kind` through an internal map from kind to component, so RF-08 only needs to make the map public.
 - **One component per kind:** `FwTextField`, `FwNumberField`, `FwDateField`, `FwSelectField`, `FwCheckboxField`, `FwGroup`. Each receives `field` (the definition) and `tree` (its `FieldTree`).
 
-Path lookup uses the same dotted-path walk as the compiler. It is moved into a shared helper so the compiler and renderer agree.
+Each list reads its children by name from its parent's field tree (`tree[field.name]`), so no dotted-path lookup is needed in the renderer.
 
 ### 2. Material wiring
 
@@ -57,12 +57,12 @@ Path lookup uses the same dotted-path walk as the compiler. It is moved into a s
 
 Material's `DateAdapter` produces `Date`; the model holds `YYYY-MM-DD`.
 
-- `FwDateField` is a small custom control implementing `FormValueControl<string>`.
+- `FwDateInput` is a small custom control implementing `FormValueControl<string>`; `FwDateField` binds it with `[formField]`.
 - It is bound with `[formField]`. It keeps a `Date | null` view of the value, converting with UTC-free local dates:
   - `new Date(y, m - 1, d)` in;
   - `getFullYear()`, `getMonth()` and `getDate()` out.
-- Its inner `matInput` reads `FORM_FIELD` from the host element, so error state and the required marker still follow the field. This is the riskiest part and is checked first (task 1.2).
-- The app provides `provideNativeDateAdapter()` and `MAT_DATE_LOCALE`. The demo uses the form's locale.
+- Its inner `matInput` only reads `FORM_FIELD` from its own element, so the control passes the field's `required` to it and drives its error state with an `ErrorStateMatcher` (invalid and touched) plus an effect calling `updateErrorState()`. Checked first (task 1.2).
+- It always uses the native date adapter (provided on the control), so an application's other adapter cannot break the conversion; the display locale comes from `MAT_DATE_LOCALE`.
 
 ### 4. Submission and focus
 
@@ -85,12 +85,13 @@ Enter in a text box submits through the native form.
   - `lastValid`.
 - **The compiled form is rebuilt** when `lastValid` changes. `today` comes from the clock in the demo (the engine never reads it).
 - **Layout:** editor and issues on the left; preview, model and submitted value on the right. The page stacks the two panes on narrow screens.
-- **Examples** live in `projects/demo/src/app/examples/` as JSON: "All kinds", "Customer signup" and "State tax ID".
-- **Theme:** a prebuilt Material theme (azure-blue) plus a little layout CSS.
+- **Examples** live in `projects/demo/src/app/examples.ts`: "All kinds", "Customer signup" and "State tax ID".
+- **Theme:** `mat.theme()` with the azure palette in `styles.scss`, with a system-font fallback (the prebuilt themes name Roboto alone), plus a little layout CSS.
+- **Each compiled form lives in its own environment injector**, destroyed when the next one is built, so a form's effects do not outlive it.
 
 ## Risks / Trade-offs
 
-- **[Date control wiring]** → Spike first. If the inner `matInput` cannot follow the host's `FORM_FIELD`, `FwDateField` shows its own errors like the checkbox does.
+- **[Date control wiring]** → Material leaves `aria-invalid` off an empty required box; the error is still shown and linked. Covered by tests.
 - **[`type="number"` and decimal commas]** → Browser parsing follows the browser's locale. This is acceptable for the demo; a localized number control can come with RF-08.
 - **[Material in a library]** → Recorded in ADR 0006; the cost falls on applications that do not use Material.
 - **[axe and Material]** → Material targets AA. Any violation is fixed in our templates, or documented with the upstream issue.
