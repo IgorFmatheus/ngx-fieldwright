@@ -1,6 +1,6 @@
 # ADR 0003: Represent conditions as data, separate from their effect
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-27
 
 ## Context

@@ -1,6 +1,6 @@
 # ADR 0002: Build our own engine instead of adopting a library
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-27
 
 ## Context

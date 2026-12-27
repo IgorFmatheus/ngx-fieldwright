@@ -1,6 +1,6 @@
 # ADR 0001: Use Signal Forms for the form model
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-27
 
 ## Context

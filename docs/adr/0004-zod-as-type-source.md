@@ -1,6 +1,6 @@
 # ADR 0004: Use Zod as the source of the definition types
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-27
 
 ## Context
