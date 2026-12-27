@@ -21,11 +21,12 @@ Each part of the project answers something the researched job postings ask for:
 - Repeatable lists, multi-step forms and file upload
 - Adapters for Material, PrimeNG or other component libraries
 - A backend; the demo uses mock data
+- Looking up CPF, CEP or CNPJ in external services (RF-06, discontinued)
 - Micro-frontends, which solve no problem this project has
 
 ## Functional requirements
 
-Version 1 has twelve requirements. Each one becomes an OpenSpec change and at least one automated test.
+Version 1 has eleven active requirements; RF-06 was discontinued and its ID is not reused. Each one becomes an OpenSpec change and at least one automated test.
 
 | ID    | The engine must                                                           | Done when                                                                                                                                           |
 | ----- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +35,7 @@ Version 1 has twelve requirements. Each one becomes an OpenSpec change and at le
 | RF-03 | Apply value rules and show the custom or default message                  | Every operator has an accepted and a rejected case; the message appears in the field's component after the user leaves the field or tries to submit |
 | RF-04 | Apply required, visibility and composite rules                            | The cases in [Validation rules](validation-rules.md) pass, and a hidden field does not block submission                                             |
 | RF-05 | Validate across fields                                                    | "End date before start date" produces an error on the end date field                                                                                |
-| RF-06 | Look up CPF, CEP and CNPJ and fill the related fields                     | Only the latest response counts; _not found_ and _service down_ behave differently                                                                  |
+| RF-06 | ~~Look up CPF, CEP and CNPJ and fill the related fields~~                 | **Discontinued**, see below                                                                                                                         |
 | RF-07 | Load remote options from registered sources                               | Shows loading, empty and error states, with a retry option                                                                                          |
 | RF-08 | Accept new field kinds without changing the engine                        | The demo registers a star-rating field through the public API                                                                                       |
 | RF-09 | Autosave a draft                                                          | After a page reload the draft comes back; if the definition changed, the draft is discarded with a notice                                           |
@@ -42,4 +43,8 @@ Version 1 has twelve requirements. Each one becomes an OpenSpec change and at le
 | RF-11 | Reuse another group's data through a switch                               | When on, the fields lock and follow the source; when off, they return to what the user had typed                                                    |
 | RF-12 | Explain the rules to whoever configures the form, in the editor preview   | Selecting a field shows each condition as met or not met, with the current value                                                                    |
 
-Details: RF-03 to RF-05 in [Validation rules](validation-rules.md), RF-06 and RF-11 in [Field groups and lookups](groups-and-lookups.md), RF-02 and RF-10 in [Definition contract](definition-contract.md).
+Details: RF-03 to RF-05 in [Validation rules](validation-rules.md), RF-11 in [Field groups](field-groups.md), RF-02 and RF-10 in [Definition contract](definition-contract.md).
+
+## Discontinued
+
+- **RF-06, looking up CPF, CEP and CNPJ** (discontinued on 2026-12-27). Those fields were examples from the original tool, and there is no data source to query: the feature would need asynchronous validation, cancellation and a backend, and none of that is needed to demonstrate the engine. The formats remain covered by value rules (`format`: `cpf`, `cnpj`, `cep`). The ID is not reused.

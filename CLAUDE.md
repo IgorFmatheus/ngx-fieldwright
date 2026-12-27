@@ -21,7 +21,7 @@ Package manager: pnpm (version pinned in `package.json` `packageManager`). Node 
 
 ## Rules
 
-- **Spec first.** Each functional requirement (RF-01..RF-12 in `docs/requirements.md`) is one OpenSpec change with at least one automated test. Read the relevant doc before implementing.
+- **Spec first.** Each functional requirement (RF-01..RF-12 in `docs/requirements.md`; RF-06 is discontinued) is one OpenSpec change with at least one automated test. Read the relevant doc before implementing.
 - **The definition is untrusted input.** No code, HTML or regular expressions from JSON. Never use `innerHTML` or `bypassSecurityTrust*` (lint enforces it). Validators and data sources are referenced by registered name, never by code or URL.
 - **Core has no components.** `definition/` and `compiler/` must not import Angular UI; test them with Vitest only.
 - **Types.** Strict mode; no `any` in the public API. Types for the definition are derived from the Zod schema.
