@@ -77,8 +77,8 @@ interface RuleError extends ValidationError {
 
 ```ts
 interface CompileOptions {
-  today: string | (() => string); // YYYY-MM-DD; required, no clock fallback
-  locale?: string; // default 'en-US'; used only for date formatting
+  today: string | Signal<string>; // YYYY-MM-DD; required, no clock fallback
+  locale?: string; // default 'en-US'; used for date and number formatting
   validators?: ValidatorRegistry;
 }
 type ValidatorRegistry = Readonly<Record<string, NamedValidator>>;
@@ -89,9 +89,25 @@ interface NamedValidator {
 ```
 
 - **`today` is required.** The spec forbids reading the clock, so forgetting it fails to compile, not silently.
-- **A function form of `today`** lets a long-lived form follow midnight. It is read inside the validator, so it is re-evaluated whenever the field is.
+- **A `Signal` form of `today`** lets a long-lived form follow midnight. The validator reads the signal, so rules with `today` or `age` re-run when the date changes, with no change to the field. This follows the project's signals-first rule; a plain function was rejected because it would be re-read only when the field itself re-runs.
 - **Registry names are the same names** the application passes to `parseDefinition({ validators })`. A helper, `Object.keys(registry)`, keeps the two in sync.
 - **`buildSchema` throws** an `Error` naming every unregistered validator, before returning a schema.
+- **The validator signature stays `check(value) → boolean`.** A context with other fields' values was rejected because it would open cross-field rules outside RF-05; a message returned by the check was rejected because messages should come from the registration or the definition.
+
+### 4a. Assembly: pieces and a shortcut
+
+```ts
+function buildModel(definition: FormDefinition): FormValue;
+function buildSchema(definition: FormDefinition, options: CompileOptions): SchemaFn<FormValue>;
+function createForm(
+  definition: FormDefinition,
+  options: CompileOptions & { injector?: Injector },
+): { model: WritableSignal<FormValue>; form: FieldTree<FormValue> };
+```
+
+- **`createForm`** covers the common case: it creates the model signal and calls Angular's `form()` with the compiled schema. Like `form()`, it needs an injection context, or the `injector` option.
+- **`buildModel` and `buildSchema`** stay public, so an application can compose the compiled schema with its own Signal Forms logic (`form(model, schema(p => { apply(p, compiled); … }))`).
+- _Alternative:_ only the pieces, rejected because every application would repeat the same two lines; only the shortcut, rejected because it would block composition.
 
 ### 5. Conditions (`when`) and the RF-04 stand-in
 

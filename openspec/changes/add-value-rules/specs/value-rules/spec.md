@@ -324,12 +324,17 @@ A rule with `when` SHALL apply only while its condition holds; otherwise it repo
 
 ### Requirement: Today is supplied by the application
 
-The engine SHALL take the current date from the application, as a `YYYY-MM-DD` value or a function returning one. It SHALL NOT read the system clock on its own, so the same definition and values always give the same result.
+The engine SHALL take the current date from the application, as a `YYYY-MM-DD` value or a signal holding one; when the signal changes, the rules that depend on today are checked again. It SHALL NOT read the system clock on its own, so the same definition and values always give the same result.
 
 #### Scenario: Deterministic today
 
 - **WHEN** a form is built with today set to 2030-01-01 and a date field has `{ "op": "lessOrEqual", "value": "today" }`
 - **THEN** 2029-12-31 is accepted regardless of the system clock
+
+#### Scenario: Today changes while the form is open
+
+- **WHEN** today is a signal holding 2026-12-27, a date field with `{ "op": "lessOrEqual", "value": "today" }` holds 2026-12-28, and the signal changes to 2026-12-28 without the field changing
+- **THEN** the field reports an error before the change and none after it
 
 ### Requirement: Cross-field rules are not applied yet
 

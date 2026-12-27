@@ -26,7 +26,8 @@ RF-02 guarantees that a definition is valid, but nothing in the engine yet turns
 - Add **conditional rules (`when`)**. A rule applies only while its condition holds, using the same operator logic as value rules (ADR 0003): comparisons and `all`/`any` composites. An empty field never satisfies a condition.
 - Make **today's date an input** of the compiler, so age and `today` rules are deterministic in tests.
 - **Public API:**
-  - `buildModel`, `buildSchema`, and the option and validator registry types;
+  - `buildModel` and `buildSchema`, plus a `createForm` shortcut that creates the model signal and the form in one call;
+  - the option and validator registry types;
   - the shape of the errors the schema produces;
   - the default message catalogue, for the renderer (RF-01) and for the documentation.
 

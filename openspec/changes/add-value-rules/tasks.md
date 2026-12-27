@@ -36,12 +36,13 @@
 - [ ] 6.1 Implement `buildSchema`: one `validate()` per value field, rules in definition order, `RuleError` with the rule index, and nested groups. Verify: form tests for an error that appears and clears when the value changes, two messages in definition order, and an error on a field inside a group.
 - [ ] 6.2 Apply `when`, reading other fields reactively through resolved references (sibling first, then the dotted path). Verify: form tests for the `taxId` scenarios (condition holds, does not hold, and changes while `taxId` stays the same) and the `any` composite with revenue and contract type.
 - [ ] 6.3 Apply named validators from the registry, with the registered message or the rule's message, and make an unregistered name fail the build. Verify: form tests for `evenNumber` with "Seats must be even", the custom message overriding it, and an error naming `cnh` when it is not registered.
-- [ ] 6.4 Read `today` from the options, as a value or a function, never from the clock. Verify: a form test with today 2030-01-01 accepting 2029-12-31 under `lessOrEqual today`, and a test where changing the function's result changes the outcome.
+- [ ] 6.4 Read `today` from the options, as a string or a `Signal<string>`, never from the clock. Verify: a form test with today 2030-01-01 accepting 2029-12-31 under `lessOrEqual today`, and a test where setting the today signal from 2026-12-27 to 2026-12-28 clears the error on a field holding 2026-12-28 without changing the field.
 - [ ] 6.5 Skip rules with `valueFrom`. Verify: a form test where `endDate` before `startDate` reports nothing.
+- [ ] 6.6 Implement `createForm(definition, options)` returning `{ model, form }`, using the injection context or the `injector` option. Verify: a test that builds `customerSignup` with `createForm`, sets a value and reads its error, and a test that it works outside an injection context when given `injector`.
 
 ## 7. Public API and docs
 
-- [ ] 7.1 Export `buildModel`, `buildSchema`, `CompileOptions`, `ValidatorRegistry`, `NamedValidator`, `FormValue`, `FieldValue`, `RuleError` and the default message catalogue, with no `any`. Verify: `pnpm build:lib`, a type test asserting the exported types are not `any`, and a demo file importing them type-checks.
+- [ ] 7.1 Export `buildModel`, `buildSchema`, `createForm`, `CompileOptions`, `ValidatorRegistry`, `NamedValidator`, `FormValue`, `FieldValue`, `RuleError` and the default message catalogue, with no `any`. Verify: `pnpm build:lib`, a type test asserting the exported types are not `any`, and a demo file importing them type-checks.
 - [ ] 7.2 Update `docs/validation-rules.md` with the format definitions and the default messages, and `docs/architecture.md` with the compiler options. Verify: a docs test checks that every default message listed in the table equals the catalogue, and the existing docs example test still passes.
 
 ## 8. Integration
