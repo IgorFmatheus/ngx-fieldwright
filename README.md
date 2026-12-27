@@ -44,22 +44,44 @@ Generating forms from JSON is not new. Angular has an [official guide](https://a
 }
 ```
 
-"Company name" only exists while the customer type is *Company*. When it is hidden it is not validated, and `toPayload()` leaves it out of the result.
+"Company name" only exists while the customer type is _Company_. When it is hidden it is not validated, and `toPayload()` leaves it out of the result.
 
 ## Documentation
 
-| Document | Contents |
-|---|---|
-| [Requirements](docs/requirements.md) | Scope of version 1 and the twelve functional requirements |
-| [Validation rules](docs/validation-rules.md) | Required, visibility, value and composite rules; messages; edge cases |
-| [Field groups and lookups](docs/groups-and-lookups.md) | Reusing another group's data; CPF, CEP and CNPJ lookups |
-| [Definition contract](docs/definition-contract.md) | The JSON format and how it is checked |
-| [Architecture](docs/architecture.md) | Core and Angular layers, repository layout, where state lives |
-| [Quality and security](docs/quality.md) | Goals enforced in CI and the untrusted-input rules |
-| [2022 vs 2026](docs/2022-vs-2026.md) | What changed since the original tool, and why |
-| [Roadmap](docs/roadmap.md) | Delivery stages and risks |
-| [Architecture decisions](docs/adr/README.md) | ADRs 0001 to 0005 |
-| [Original specification (pt-BR)](docs/spec.pt-BR.md) | The source specification these documents come from |
+| Document                                               | Contents                                                              |
+| ------------------------------------------------------ | --------------------------------------------------------------------- |
+| [Requirements](docs/requirements.md)                   | Scope of version 1 and the twelve functional requirements             |
+| [Validation rules](docs/validation-rules.md)           | Required, visibility, value and composite rules; messages; edge cases |
+| [Field groups and lookups](docs/groups-and-lookups.md) | Reusing another group's data; CPF, CEP and CNPJ lookups               |
+| [Definition contract](docs/definition-contract.md)     | The JSON format and how it is checked                                 |
+| [Architecture](docs/architecture.md)                   | Core and Angular layers, repository layout, where state lives         |
+| [Quality and security](docs/quality.md)                | Goals enforced in CI and the untrusted-input rules                    |
+| [2022 vs 2026](docs/2022-vs-2026.md)                   | What changed since the original tool, and why                         |
+| [Roadmap](docs/roadmap.md)                             | Delivery stages and risks                                             |
+| [Architecture decisions](docs/adr/README.md)           | ADRs 0001 to 0005                                                     |
+| [Original specification (pt-BR)](docs/spec.pt-BR.md)   | The source specification these documents come from                    |
+
+## Development
+
+Requirements: Node.js 24.15+ or 26 (the version is pinned in [`.nvmrc`](.nvmrc); [fnm](https://github.com/Schniz/fnm) or nvm pick it up) and npm.
+
+```sh
+npm ci
+npx playwright install chromium   # once, for end-to-end tests
+npm start                          # demo on http://localhost:4200
+```
+
+| Command              | What it does                                                |
+| -------------------- | ----------------------------------------------------------- |
+| `npm start`          | Serves the demo, which imports the library from source      |
+| `npm test`           | Runs the Vitest unit tests for the library and the demo     |
+| `npm run test:watch` | Runs the library tests in watch mode                        |
+| `npm run e2e`        | Runs the Playwright end-to-end and axe accessibility tests  |
+| `npm run lint`       | Runs ESLint, including the untrusted-input rules            |
+| `npm run format`     | Formats the code with Prettier                              |
+| `npm run build`      | Builds the library to `dist/ngx-fieldwright`, then the demo |
+| `npm run check`      | Format check, lint, tests and build, as in CI               |
+| `npx openspec list`  | Lists the OpenSpec changes in progress                      |
 
 ## Security
 
@@ -69,7 +91,7 @@ See [Quality and security](docs/quality.md#security).
 
 ## How AI is used in this project
 
-The specs will be versioned with OpenSpec in `openspec/`, and each functional requirement becomes an OpenSpec change with at least one automated test. AI-assisted work goes through those specs and is reviewed against them before it is merged. This section will describe how that review works in practice.
+The specs are versioned with [OpenSpec](https://github.com/Fission-AI/OpenSpec) in [`openspec/`](openspec/), and each functional requirement becomes an OpenSpec change with at least one automated test. AI-assisted work goes through those specs and is reviewed against them before it is merged. This section will describe how that review works in practice.
 
 ## License
 

@@ -22,13 +22,13 @@ A versão 1 precisa ser pequena e completa: demo no ar, comparativo com 2022 e d
 
 Cada parte do projeto responde a algo que as vagas pesquisadas pedem:
 
-| O que as vagas pedem | Onde aparece no projeto |
-|---|---|
-| Angular atual, RxJS e testes ([vaga brasileira](https://github.com/frontendbr/vagas/issues/8540)) | Signal Forms no motor, RxJS no rascunho automático, Vitest e Playwright |
-| NgRx e design system, como diferenciais ([mesma vaga](https://github.com/frontendbr/vagas/issues/8540)) | SignalStore no editor, componentes de campo com tokens de tema |
-| Signals e estado moderno ([BRQ](https://freehire.me/jobs/desenvolvedor-a-frontend-angular-pleno-brq-vkucsiv5)) | Modelo do formulário e regras reativas |
-| Performance, acessibilidade e decisões de arquitetura ([NTT DATA](https://freehire.me/jobs/senior-frontend-engineer-react-angular-ntt-data-europe-latam-uproovg7)) | Metas medidas no CI, WCAG 2.2 AA e ADRs |
-| Uso crítico de IA ([NTT DATA](https://freehire.me/jobs/senior-frontend-engineer-react-angular-ntt-data-europe-latam-uproovg7)) | Specs do OpenSpec versionadas e seção no README sobre a revisão |
+| O que as vagas pedem                                                                                                                                               | Onde aparece no projeto                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| Angular atual, RxJS e testes ([vaga brasileira](https://github.com/frontendbr/vagas/issues/8540))                                                                  | Signal Forms no motor, RxJS no rascunho automático, Vitest e Playwright |
+| NgRx e design system, como diferenciais ([mesma vaga](https://github.com/frontendbr/vagas/issues/8540))                                                            | SignalStore no editor, componentes de campo com tokens de tema          |
+| Signals e estado moderno ([BRQ](https://freehire.me/jobs/desenvolvedor-a-frontend-angular-pleno-brq-vkucsiv5))                                                     | Modelo do formulário e regras reativas                                  |
+| Performance, acessibilidade e decisões de arquitetura ([NTT DATA](https://freehire.me/jobs/senior-frontend-engineer-react-angular-ntt-data-europe-latam-uproovg7)) | Metas medidas no CI, WCAG 2.2 AA e ADRs                                 |
+| Uso crítico de IA ([NTT DATA](https://freehire.me/jobs/senior-frontend-engineer-react-angular-ntt-data-europe-latam-uproovg7))                                     | Specs do OpenSpec versionadas e seção no README sobre a revisão         |
 
 **Fora da versão 1**
 
@@ -43,15 +43,15 @@ Cada parte do projeto responde a algo que as vagas pesquisadas pedem:
 
 Em 2022, a ferramenta original usava o Angular 12, anterior aos formulários tipados e aos componentes standalone. A de hoje é o Angular 22, em que signals são o caminho padrão.
 
-| Tema | Angular 12, usado em 2022 | Angular 22, hoje | Efeito no motor |
-|---|---|---|---|
-| Formulários | Reactive Forms, sem tipos | Signal Forms, estável | O modelo é um signal; as regras ficam em um só lugar |
-| Reatividade | RxJS e zone.js | Signals, sem zone.js, OnPush por padrão | Só o que depende do campo alterado é recalculado |
-| Componentes | NgModule | Standalone por padrão | Cada tipo de campo é importado sozinho |
-| Template | `*ngIf`, `*ngFor`, `ngSwitch` | `@if`, `@for`, `@switch`, `@defer` | Campos pesados carregam sob demanda |
-| Dados remotos | `HttpClient` com `subscribe` | `httpResource`, estável | Carregamento e erro viram estado, sem código manual |
-| Testes | Karma e Jasmine | Vitest por padrão | Testes do núcleo sem abrir navegador |
-| Acessibilidade | CDK e código próprio | Angular Aria, estável | Combobox com teclado e leitor de tela já resolvidos |
+| Tema           | Angular 12, usado em 2022     | Angular 22, hoje                        | Efeito no motor                                      |
+| -------------- | ----------------------------- | --------------------------------------- | ---------------------------------------------------- |
+| Formulários    | Reactive Forms, sem tipos     | Signal Forms, estável                   | O modelo é um signal; as regras ficam em um só lugar |
+| Reatividade    | RxJS e zone.js                | Signals, sem zone.js, OnPush por padrão | Só o que depende do campo alterado é recalculado     |
+| Componentes    | NgModule                      | Standalone por padrão                   | Cada tipo de campo é importado sozinho               |
+| Template       | `*ngIf`, `*ngFor`, `ngSwitch` | `@if`, `@for`, `@switch`, `@defer`      | Campos pesados carregam sob demanda                  |
+| Dados remotos  | `HttpClient` com `subscribe`  | `httpResource`, estável                 | Carregamento e erro viram estado, sem código manual  |
+| Testes         | Karma e Jasmine               | Vitest por padrão                       | Testes do núcleo sem abrir navegador                 |
+| Acessibilidade | CDK e código próprio          | Angular Aria, estável                   | Combobox com teclado e leitor de tela já resolvidos  |
 
 Os formulários tipados e a prévia dos componentes standalone chegaram no [Angular 14, em junho de 2022](https://www.infoworld.com/article/3663151/angular-14-arrives-with-typed-forms-standalone-components.html). O estado de cada recurso atual vem deste [histórico das versões 18 a 22](https://www.devxperiences.com/pzwp1/2026/12/08/the-new-shape-of-angular-from-zone-js-to-signals-how-angular-reinvented-itself-between-versions-v18-and-v22/).
 
@@ -65,15 +65,18 @@ A mudança central é sair de sincronizar estado para declarar regras. O exemplo
 export function build(fb: FormBuilder, fields: any[], destroy$: Subject<void>) {
   const group = fb.group({});
   fields.forEach((f) =>
-    group.addControl(f.name, fb.control('', f.required ? [Validators.required] : [])));
+    group.addControl(f.name, fb.control('', f.required ? [Validators.required] : [])),
+  );
 
-  fields.filter((f) => f.visibleWhen).forEach((f) => {
-    const source = group.get(f.visibleWhen.field)!;
-    const target = group.get(f.name)!;
-    source.valueChanges
-      .pipe(startWith(source.value), takeUntil(destroy$))
-      .subscribe((v) => (v === f.visibleWhen.value ? target.enable() : target.disable()));
-  });
+  fields
+    .filter((f) => f.visibleWhen)
+    .forEach((f) => {
+      const source = group.get(f.visibleWhen.field)!;
+      const target = group.get(f.name)!;
+      source.valueChanges
+        .pipe(startWith(source.value), takeUntil(destroy$))
+        .subscribe((v) => (v === f.visibleWhen.value ? target.enable() : target.disable()));
+    });
   return group;
 }
 ```
@@ -81,24 +84,26 @@ export function build(fb: FormBuilder, fields: any[], destroy$: Subject<void>) {
 **Como fica hoje**, com Signal Forms:
 
 ```ts
-export const buildSchema = (fields: FieldDef[]): SchemaFn<Model> => (root) => {
-  for (const f of fields) {
-    const path = root[f.name];
-    const cond = f.visibleWhen;
-    if (cond) hidden(path, { when: ({ valueOf }) => !matches(valueOf(root[cond.field]), cond) });
-    if (f.required) required(path, { message: `${f.label} é obrigatório` });
-  }
-};
+export const buildSchema =
+  (fields: FieldDef[]): SchemaFn<Model> =>
+  (root) => {
+    for (const f of fields) {
+      const path = root[f.name];
+      const cond = f.visibleWhen;
+      if (cond) hidden(path, { when: ({ valueOf }) => !matches(valueOf(root[cond.field]), cond) });
+      if (f.required) required(path, { message: `${f.label} é obrigatório` });
+    }
+  };
 ```
 
-| Aspecto | 2022 | Hoje |
-|---|---|---|
-| Fonte da verdade | `FormGroup`, copiado para o NGXS | Um signal com o modelo |
-| Condição entre campos | Uma inscrição por regra, encerrada à mão | Regra declarada, sem inscrição |
-| Tipos | `any` | Tipos derivados do schema Zod |
-| Regra mal configurada | Erro difícil de rastrear até a origem | Referência errada ou ciclo é recusado antes de renderizar, com o caminho |
-| Papel do RxJS | Em tudo | Só em fluxos no tempo: rascunho automático, cancelamento e nova tentativa |
-| Campo oculto | Desabilitado, sai de `group.value` | **Continua no modelo** |
+| Aspecto               | 2022                                     | Hoje                                                                      |
+| --------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+| Fonte da verdade      | `FormGroup`, copiado para o NGXS         | Um signal com o modelo                                                    |
+| Condição entre campos | Uma inscrição por regra, encerrada à mão | Regra declarada, sem inscrição                                            |
+| Tipos                 | `any`                                    | Tipos derivados do schema Zod                                             |
+| Regra mal configurada | Erro difícil de rastrear até a origem    | Referência errada ou ciclo é recusado antes de renderizar, com o caminho  |
+| Papel do RxJS         | Em tudo                                  | Só em fluxos no tempo: rascunho automático, cancelamento e nova tentativa |
+| Campo oculto          | Desabilitado, sai de `group.value`       | **Continua no modelo**                                                    |
 
 ⚠️ A última linha é uma armadilha de migração. Em Signal Forms, `hidden()` pula a validação do campo, mas não apaga o valor. Um dado digitado e depois ocultado seria enviado, por isso o motor precisa de um `toPayload()` que o remova.
 
@@ -106,31 +111,31 @@ export const buildSchema = (fields: FieldDef[]): SchemaFn<Model> => (root) => {
 
 A versão 1 tem doze requisitos. Cada um vira uma mudança no OpenSpec e pelo menos um teste automatizado.
 
-| Nº | O motor deve | Pronto quando |
-|---|---|---|
-| RF-01 | Renderizar texto, número, seleção, caixa de marcação e data, soltos ou em grupos | Uma definição com os cinco tipos e um grupo funciona só com o teclado |
-| RF-02 | Validar a definição antes de renderizar | Uma definição inválida mostra o caminho e o motivo, e nenhum campo aparece |
-| RF-03 | Aplicar regras de valor e mostrar a mensagem personalizada ou a padrão | Todos os operadores têm caso aceito e recusado; a mensagem aparece no componente do campo, após sair dele ou tentar enviar |
-| RF-04 | Aplicar regras de obrigatoriedade, visibilidade e compostas | Os casos da seção Regras de validação passam, e um campo oculto não bloqueia o envio |
-| RF-05 | Validar entre campos | “Data final antes da inicial” gera erro no campo final |
-| RF-06 | Consultar CPF, CEP e CNPJ e preencher os campos relacionados | Só a resposta mais recente conta; não encontrado e serviço fora do ar têm comportamentos diferentes |
-| RF-07 | Carregar opções remotas a partir de fontes registradas | Mostra carregando, vazio e erro, com opção de tentar de novo |
-| RF-08 | Aceitar tipos de campo novos sem alterar o motor | A demo registra um campo de avaliação por estrelas pela API pública |
-| RF-09 | Salvar rascunho automático | Ao recarregar a página, o rascunho volta; se a definição mudou, ele é descartado com aviso |
-| RF-10 | Entregar um resultado limpo | `toPayload()` não contém campos ocultos nem desconhecidos |
-| RF-11 | Reaproveitar os dados de outro grupo com um switch | Ligado, trava e acompanha a origem; desligado, devolve o que a pessoa tinha digitado |
-| RF-12 | Explicar as regras a quem configura, na prévia do editor | Ao selecionar um campo, cada condição aparece como atendida ou não, com o valor atual |
+| Nº    | O motor deve                                                                     | Pronto quando                                                                                                              |
+| ----- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Renderizar texto, número, seleção, caixa de marcação e data, soltos ou em grupos | Uma definição com os cinco tipos e um grupo funciona só com o teclado                                                      |
+| RF-02 | Validar a definição antes de renderizar                                          | Uma definição inválida mostra o caminho e o motivo, e nenhum campo aparece                                                 |
+| RF-03 | Aplicar regras de valor e mostrar a mensagem personalizada ou a padrão           | Todos os operadores têm caso aceito e recusado; a mensagem aparece no componente do campo, após sair dele ou tentar enviar |
+| RF-04 | Aplicar regras de obrigatoriedade, visibilidade e compostas                      | Os casos da seção Regras de validação passam, e um campo oculto não bloqueia o envio                                       |
+| RF-05 | Validar entre campos                                                             | “Data final antes da inicial” gera erro no campo final                                                                     |
+| RF-06 | Consultar CPF, CEP e CNPJ e preencher os campos relacionados                     | Só a resposta mais recente conta; não encontrado e serviço fora do ar têm comportamentos diferentes                        |
+| RF-07 | Carregar opções remotas a partir de fontes registradas                           | Mostra carregando, vazio e erro, com opção de tentar de novo                                                               |
+| RF-08 | Aceitar tipos de campo novos sem alterar o motor                                 | A demo registra um campo de avaliação por estrelas pela API pública                                                        |
+| RF-09 | Salvar rascunho automático                                                       | Ao recarregar a página, o rascunho volta; se a definição mudou, ele é descartado com aviso                                 |
+| RF-10 | Entregar um resultado limpo                                                      | `toPayload()` não contém campos ocultos nem desconhecidos                                                                  |
+| RF-11 | Reaproveitar os dados de outro grupo com um switch                               | Ligado, trava e acompanha a origem; desligado, devolve o que a pessoa tinha digitado                                       |
+| RF-12 | Explicar as regras a quem configura, na prévia do editor                         | Ao selecionar um campo, cada condição aparece como atendida ou não, com o valor atual                                      |
 
 ## Regras de validação
 
 O motor tem quatro tipos de regra: obrigatoriedade, visibilidade, valor e composta. A composta existe para que regras muito específicas sejam montadas na definição, sem escrever código novo.
 
-| Tipo | O que faz | No JSON | Mensagem ao usuário |
-|---|---|---|---|
-| Obrigatoriedade | Torna o campo obrigatório, sempre ou por condição | `required`, `requiredWhen` | Padrão ou personalizada |
-| Visibilidade | Mostra o campo quando a condição é verdadeira | `visibleWhen` | Nenhuma |
-| Valor | Exige que o valor preenchido respeite um limite ou uma lista | `rules` | Padrão ou personalizada |
-| Composta | Combina dois ou mais resultados com E ou OU | `all` (E) e `any` (OU) | A da regra que a usa |
+| Tipo            | O que faz                                                    | No JSON                    | Mensagem ao usuário     |
+| --------------- | ------------------------------------------------------------ | -------------------------- | ----------------------- |
+| Obrigatoriedade | Torna o campo obrigatório, sempre ou por condição            | `required`, `requiredWhen` | Padrão ou personalizada |
+| Visibilidade    | Mostra o campo quando a condição é verdadeira                | `visibleWhen`              | Nenhuma                 |
+| Valor           | Exige que o valor preenchido respeite um limite ou uma lista | `rules`                    | Padrão ou personalizada |
+| Composta        | Combina dois ou mais resultados com E ou OU                  | `all` (E) e `any` (OU)     | A da regra que a usa    |
 
 Uma composta pode reunir condições sobre valores, resultados de regras de obrigatoriedade ou visibilidade e outras compostas. Juntas, elas formam um grafo.
 
@@ -154,7 +159,7 @@ flowchart LR
   e --> efeito
 ```
 
-*Grafo de uma regra composta de obrigatoriedade*
+_Grafo de uma regra composta de obrigatoriedade_
 
 ```json
 {
@@ -196,13 +201,13 @@ const evaluate = (e: Expr, v: ValueOf): boolean => {
 
 **Casos de teste do exemplo**
 
-| Cliente | Faturamento | Contrato | Inscrição estadual |
-|---|---|---|---|
-| Pessoa física | 900 mil | Aberto | Opcional |
-| Empresa | 10 mil | Aberto | Opcional |
-| Empresa | 200 mil | Aberto | Obrigatória |
-| Empresa | 10 mil | Prazo fixo | Obrigatória |
-| Pessoa física | Vazio | Prazo fixo | Opcional |
+| Cliente       | Faturamento | Contrato   | Inscrição estadual |
+| ------------- | ----------- | ---------- | ------------------ |
+| Pessoa física | 900 mil     | Aberto     | Opcional           |
+| Empresa       | 10 mil      | Aberto     | Opcional           |
+| Empresa       | 200 mil     | Aberto     | Obrigatória        |
+| Empresa       | 10 mil      | Prazo fixo | Obrigatória        |
+| Pessoa física | Vazio       | Prazo fixo | Opcional           |
 
 No exemplo, a data final é obrigatória quando o contrato tem prazo fixo.
 
@@ -230,16 +235,16 @@ Cada campo aceita uma lista de regras de valor, e cada regra pode ter a própria
 
 **Catálogo da versão 1**
 
-| Família | Regras | Vale para | Exemplo de mensagem padrão |
-|---|---|---|---|
-| Comparação | `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`, `equals`, `notEquals`, `between` | Número e data; igual e diferente valem para todos | {label} deve ser no mínimo {value} |
-| Lista | `in`, `notIn` | Texto, número e seleção | {label} não pode ser: {value} |
-| Tamanho | `minLength`, `maxLength`, `exactLength` | Texto | {label} deve ter no mínimo {value} caracteres |
-| Formato | `format`: e-mail, telefone, URL, só letras, só números, CPF, CNPJ, CEP | Texto | {label} não é um CPF válido |
-| Precisão | `integer`, `maxDecimals`, `multipleOf` | Número | {label} deve ser um número inteiro |
-| Data relativa | Comparações com `today` | Data | {label} não pode ser uma data futura |
-| Aceite | `accepted` | Caixa de marcação | É preciso aceitar {label} |
-| Própria | `validator`, com nome registrado pela aplicação | Qualquer tipo | Definida no registro |
+| Família       | Regras                                                                                       | Vale para                                         | Exemplo de mensagem padrão                    |
+| ------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------- |
+| Comparação    | `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`, `equals`, `notEquals`, `between` | Número e data; igual e diferente valem para todos | {label} deve ser no mínimo {value}            |
+| Lista         | `in`, `notIn`                                                                                | Texto, número e seleção                           | {label} não pode ser: {value}                 |
+| Tamanho       | `minLength`, `maxLength`, `exactLength`                                                      | Texto                                             | {label} deve ter no mínimo {value} caracteres |
+| Formato       | `format`: e-mail, telefone, URL, só letras, só números, CPF, CNPJ, CEP                       | Texto                                             | {label} não é um CPF válido                   |
+| Precisão      | `integer`, `maxDecimals`, `multipleOf`                                                       | Número                                            | {label} deve ser um número inteiro            |
+| Data relativa | Comparações com `today`                                                                      | Data                                              | {label} não pode ser uma data futura          |
+| Aceite        | `accepted`                                                                                   | Caixa de marcação                                 | É preciso aceitar {label}                     |
+| Própria       | `validator`, com nome registrado pela aplicação                                              | Qualquer tipo                                     | Definida no registro                          |
 
 **Ficam para depois,** porque dependem de campos fora da versão 1 ou de um caso real:
 
@@ -262,9 +267,9 @@ Cada campo aceita uma lista de regras de valor, e cada regra pode ter a própria
 
 Calcular a idade é responsabilidade do campo, não da regra. Cada tipo de campo diz quais leituras oferece, e a regra apenas compara:
 
-| Campo | O que a regra compara | Exemplo |
-|---|---|---|
-| Idade, do tipo número | O valor digitado | `{ "op": "greaterOrEqual", "value": 18 }` |
+| Campo                            | O que a regra compara                 | Exemplo                                                  |
+| -------------------------------- | ------------------------------------- | -------------------------------------------------------- |
+| Idade, do tipo número            | O valor digitado                      | `{ "op": "greaterOrEqual", "value": 18 }`                |
 | Data de nascimento, do tipo data | A leitura `age`, calculada pelo campo | `{ "read": "age", "op": "greaterOrEqual", "value": 18 }` |
 
 Quem faz 18 anos hoje já passa. A data de hoje vem da aplicação, para que os testes não dependam do dia em que rodam, e o servidor confere de novo.
@@ -318,11 +323,11 @@ Contratante e titular de um contrato têm quase os mesmos campos. Um switch no t
 
 Ao completar um destes campos, o motor confere o formato, consulta a fonte e preenche os campos relacionados.
 
-| Campo | Conferido antes de consultar | Preenche |
-|---|---|---|
-| CPF | Dígitos verificadores | Dados da pessoa |
-| CEP | Oito números | Endereço |
-| CNPJ | Dígitos verificadores, aceitando letras | Dados da empresa |
+| Campo | Conferido antes de consultar            | Preenche         |
+| ----- | --------------------------------------- | ---------------- |
+| CPF   | Dígitos verificadores                   | Dados da pessoa  |
+| CEP   | Oito números                            | Endereço         |
+| CNPJ  | Dígitos verificadores, aceitando letras | Dados da empresa |
 
 ```json
 {
@@ -411,7 +416,7 @@ flowchart LR
   def --> val --> comp --> sf --> ren --> app
 ```
 
-*Fluxo do motor, da definição ao resultado*
+_Fluxo do motor, da definição ao resultado_
 
 O repositório tem a biblioteca, a demo e a documentação:
 
@@ -437,13 +442,13 @@ openspec/              specs e mudanças
 
 O CI bloqueia o merge quando uma destas metas falha.
 
-| Área | Meta | Como é verificada |
-|---|---|---|
-| Acessibilidade | WCAG 2.2 AA; erro ligado ao campo; foco vai ao primeiro erro | axe no Playwright e roteiro manual com leitor de tela |
-| Resposta ao digitar | INP de até 200 ms com 200 campos | Medição no Playwright, com build de produção |
-| Tamanho | Limite definido após a primeira medição e nunca ultrapassado sem ADR | Orçamento de bundle no build |
-| Tipos | Modo estrito, sem `any` na API pública | TypeScript e ESLint |
-| Testes do núcleo | Toda regra do contrato tem um caso aceito e um recusado | Vitest |
+| Área                | Meta                                                                 | Como é verificada                                     |
+| ------------------- | -------------------------------------------------------------------- | ----------------------------------------------------- |
+| Acessibilidade      | WCAG 2.2 AA; erro ligado ao campo; foco vai ao primeiro erro         | axe no Playwright e roteiro manual com leitor de tela |
+| Resposta ao digitar | INP de até 200 ms com 200 campos                                     | Medição no Playwright, com build de produção          |
+| Tamanho             | Limite definido após a primeira medição e nunca ultrapassado sem ADR | Orçamento de bundle no build                          |
+| Tipos               | Modo estrito, sem `any` na API pública                               | TypeScript e ESLint                                   |
+| Testes do núcleo    | Toda regra do contrato tem um caso aceito e um recusado              | Vitest                                                |
 
 **Segurança.** A definição pode vir de um painel administrativo ou de terceiros, então é tratada como entrada não confiável:
 
@@ -458,22 +463,22 @@ O CI bloqueia o merge quando uma destas metas falha.
 
 O comparativo é um documento, não um segundo sistema. O arquivo `docs/2022-vs-2026.md` sustenta cada afirmação com uma fonte, um trecho de código ou um relato.
 
-| O que se afirma | Como é sustentado | Exemplo |
-|---|---|---|
-| O framework mudou | Documentação e notas de versão do Angular | Zone.js deixou de ser o padrão |
-| A implementação mudou | Trecho ilustrativo de 2022 ao lado do código atual | Condição entre campos |
-| A ferramenta original tinha um problema | Relato em primeira pessoa, sem dados da empresa | Regras configuradas pelo cliente, difíceis de depurar |
-| O motor novo é rápido | Medição no CI, só da versão atual | INP com 200 campos |
+| O que se afirma                         | Como é sustentado                                  | Exemplo                                               |
+| --------------------------------------- | -------------------------------------------------- | ----------------------------------------------------- |
+| O framework mudou                       | Documentação e notas de versão do Angular          | Zone.js deixou de ser o padrão                        |
+| A implementação mudou                   | Trecho ilustrativo de 2022 ao lado do código atual | Condição entre campos                                 |
+| A ferramenta original tinha um problema | Relato em primeira pessoa, sem dados da empresa    | Regras configuradas pelo cliente, difíceis de depurar |
+| O motor novo é rápido                   | Medição no CI, só da versão atual                  | INP com 200 campos                                    |
 
 ### Problemas que entram no comparativo
 
 **Relato real: regras configuradas pelo cliente.** Na ferramenta original, a configuração dependia do cliente. Antes de existir um painel de configuração, ele cometia erros nas regras, e descobrir a origem de cada um era difícil.
 
-| Problema | Tipo de evidência | Resposta da versão nova |
-|---|---|---|
-| Uma regra afetava outra, e o erro era difícil de rastrear | Relato real | Regras como dados; referências e ciclos conferidos antes de renderizar, com o caminho do erro |
-| O valor no NGXS podia divergir do valor no formulário | Limitação do padrão usado | Um único signal guarda o modelo |
-| Formulários grandes podiam ficar lentos ao digitar | Limitação do padrão usado | Só o que depende do campo alterado é recalculado; meta de INP no CI |
+| Problema                                                  | Tipo de evidência         | Resposta da versão nova                                                                       |
+| --------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------- |
+| Uma regra afetava outra, e o erro era difícil de rastrear | Relato real               | Regras como dados; referências e ciclos conferidos antes de renderizar, com o caminho do erro |
+| O valor no NGXS podia divergir do valor no formulário     | Limitação do padrão usado | Um único signal guarda o modelo                                                               |
+| Formulários grandes podiam ficar lentos ao digitar        | Limitação do padrão usado | Só o que depende do campo alterado é recalculado; meta de INP no CI                           |
 
 A conferência automática não pega tudo. Uma regra pode ser válida e ainda assim não ser a que o cliente queria.
 
@@ -507,13 +512,13 @@ A etapa 3 já pode ir para o portfólio. As seguintes aumentam o valor sem bloqu
 
 Cinco decisões propostas aqui precisam da sua aprovação antes de virar ADR.
 
-| ADR | Proposta | Alternativa descartada | Custo aceito |
-|---|---|---|---|
-| 0001 | Signal Forms | Reactive Forms tipados | API estável só desde junho de 2026 |
-| 0002 | Motor próprio | ngx-formly ou ng-forge | Menos recursos; o objetivo é reimplementar e mostrar a evolução |
-| 0003 | Condições como dados, separadas do efeito | Expressões em texto no JSON | Menos flexível |
-| 0004 | Zod como fonte dos tipos | Interfaces escritas à mão | Uma dependência a mais no bundle |
-| 0005 | Workspace do Angular CLI | Nx | Migrar se o design system entrar no mesmo repositório |
+| ADR  | Proposta                                  | Alternativa descartada      | Custo aceito                                                    |
+| ---- | ----------------------------------------- | --------------------------- | --------------------------------------------------------------- |
+| 0001 | Signal Forms                              | Reactive Forms tipados      | API estável só desde junho de 2026                              |
+| 0002 | Motor próprio                             | ngx-formly ou ng-forge      | Menos recursos; o objetivo é reimplementar e mostrar a evolução |
+| 0003 | Condições como dados, separadas do efeito | Expressões em texto no JSON | Menos flexível                                                  |
+| 0004 | Zod como fonte dos tipos                  | Interfaces escritas à mão   | Uma dependência a mais no bundle                                |
+| 0005 | Workspace do Angular CLI                  | Nx                          | Migrar se o design system entrar no mesmo repositório           |
 
 **Riscos**
 

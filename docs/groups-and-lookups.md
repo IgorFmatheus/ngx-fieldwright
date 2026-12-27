@@ -39,11 +39,11 @@ A contract's contractor and holder have nearly the same fields. A switch on the 
 
 When one of these fields is complete, the engine checks the format, queries the source and fills the related fields.
 
-| Field | Checked before the lookup | Fills |
-|---|---|---|
-| CPF | Check digits | Person data |
-| CEP | Eight digits | Address |
-| CNPJ | Check digits, accepting letters | Company data |
+| Field | Checked before the lookup       | Fills        |
+| ----- | ------------------------------- | ------------ |
+| CPF   | Check digits                    | Person data  |
+| CEP   | Eight digits                    | Address      |
+| CNPJ  | Check digits, accepting letters | Company data |
 
 ```json
 {

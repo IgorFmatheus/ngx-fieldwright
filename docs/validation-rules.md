@@ -2,12 +2,12 @@
 
 The engine has four kinds of rule: required, visibility, value and composite. Composite rules exist so that very specific rules can be assembled in the definition, without writing new code.
 
-| Kind | What it does | In the JSON | Message to the user |
-|---|---|---|---|
-| Required | Makes the field required, always or under a condition | `required`, `requiredWhen` | Default or custom |
-| Visibility | Shows the field while the condition is true | `visibleWhen` | None |
-| Value | Requires the filled-in value to respect a limit or a list | `rules` | Default or custom |
-| Composite | Combines two or more results with AND or OR | `all` (AND) and `any` (OR) | That of the rule using it |
+| Kind       | What it does                                              | In the JSON                | Message to the user       |
+| ---------- | --------------------------------------------------------- | -------------------------- | ------------------------- |
+| Required   | Makes the field required, always or under a condition     | `required`, `requiredWhen` | Default or custom         |
+| Visibility | Shows the field while the condition is true               | `visibleWhen`              | None                      |
+| Value      | Requires the filled-in value to respect a limit or a list | `rules`                    | Default or custom         |
+| Composite  | Combines two or more results with AND or OR               | `all` (AND) and `any` (OR) | That of the rule using it |
 
 Conditions and value rules share the same operators. The difference is the effect: a condition switches something on, a value rule reports an error.
 
@@ -81,13 +81,13 @@ See [ADR 0003](adr/0003-conditions-as-data.md).
 
 In the example, the end date is required when the contract has a fixed term.
 
-| Customer | Revenue | Contract | State tax ID |
-|---|---|---|---|
-| Individual | 900,000 | Open-ended | Optional |
-| Company | 10,000 | Open-ended | Optional |
-| Company | 200,000 | Open-ended | Required |
-| Company | 10,000 | Fixed term | Required |
-| Individual | Empty | Fixed term | Optional |
+| Customer   | Revenue | Contract   | State tax ID |
+| ---------- | ------- | ---------- | ------------ |
+| Individual | 900,000 | Open-ended | Optional     |
+| Company    | 10,000  | Open-ended | Optional     |
+| Company    | 200,000 | Open-ended | Required     |
+| Company    | 10,000  | Fixed term | Required     |
+| Individual | Empty   | Fixed term | Optional     |
 
 ## Value rules and messages
 
@@ -113,16 +113,16 @@ Each field accepts a list of value rules, and each rule can carry its own messag
 
 ### Version 1 catalogue
 
-| Family | Rules | Applies to | Example default message |
-|---|---|---|---|
-| Comparison | `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`, `equals`, `notEquals`, `between` | Number and date; `equals` and `notEquals` apply to every kind | {label} must be at least {value} |
-| List | `in`, `notIn` | Text, number and select | {label} cannot be: {value} |
-| Length | `minLength`, `maxLength`, `exactLength` | Text | {label} must have at least {value} characters |
-| Format | `format`: email, phone, URL, letters only, digits only, CPF, CNPJ, CEP | Text | {label} is not a valid CPF |
-| Precision | `integer`, `maxDecimals`, `multipleOf` | Number | {label} must be a whole number |
-| Relative date | Comparisons with `today` | Date | {label} cannot be a future date |
-| Acceptance | `accepted` | Checkbox | You must accept {label} |
-| Custom | `validator`, with a name registered by the application | Any kind | Defined at registration |
+| Family        | Rules                                                                                        | Applies to                                                    | Example default message                       |
+| ------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| Comparison    | `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`, `equals`, `notEquals`, `between` | Number and date; `equals` and `notEquals` apply to every kind | {label} must be at least {value}              |
+| List          | `in`, `notIn`                                                                                | Text, number and select                                       | {label} cannot be: {value}                    |
+| Length        | `minLength`, `maxLength`, `exactLength`                                                      | Text                                                          | {label} must have at least {value} characters |
+| Format        | `format`: email, phone, URL, letters only, digits only, CPF, CNPJ, CEP                       | Text                                                          | {label} is not a valid CPF                    |
+| Precision     | `integer`, `maxDecimals`, `multipleOf`                                                       | Number                                                        | {label} must be a whole number                |
+| Relative date | Comparisons with `today`                                                                     | Date                                                          | {label} cannot be a future date               |
+| Acceptance    | `accepted`                                                                                   | Checkbox                                                      | You must accept {label}                       |
+| Custom        | `validator`, with a name registered by the application                                       | Any kind                                                      | Defined at registration                       |
 
 **Deferred**, because they depend on fields outside version 1 or on a real use case:
 
@@ -145,9 +145,9 @@ Each field accepts a list of value rules, and each rule can carry its own messag
 
 Computing an age is the field's job, not the rule's. Each field kind declares which readings it offers, and the rule only compares:
 
-| Field | What the rule compares | Example |
-|---|---|---|
-| Age, a number field | The typed value | `{ "op": "greaterOrEqual", "value": 18 }` |
+| Field                       | What the rule compares                   | Example                                                  |
+| --------------------------- | ---------------------------------------- | -------------------------------------------------------- |
+| Age, a number field         | The typed value                          | `{ "op": "greaterOrEqual", "value": 18 }`                |
 | Date of birth, a date field | The `age` reading, computed by the field | `{ "read": "age", "op": "greaterOrEqual", "value": 18 }` |
 
 Someone who turns 18 today passes. Today's date is provided by the application, so tests do not depend on the day they run, and the server checks again.
