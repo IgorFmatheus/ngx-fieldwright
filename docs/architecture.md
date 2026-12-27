@@ -29,9 +29,10 @@ The repository holds the library, the demo and the documentation:
 ```text
 projects/
   engine/              ngx-fieldwright library, published to npm
-    definition/        Zod schema, reference checks, versions
-    compiler/          buildModel, buildSchema, toPayload
-    renderer/          field components and kind registry
+    src/lib/
+      definition/      Zod schema, reference checks, versions
+      compiler/        buildModel, buildSchema, toPayload
+      renderer/        field components and kind registry
   demo/                JSON editor with live preview
 e2e/                   end-to-end and accessibility tests
 docs/

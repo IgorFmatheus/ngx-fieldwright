@@ -4,7 +4,7 @@
 
 ngx-fieldwright is an Angular 22 library that turns a JSON definition into an accessible, validated and typed form, built on Signal Forms.
 
-> **Status:** specification phase. Nothing below is implemented yet; the documents describe what version 1 must do.
+> **Status:** the workspace and tooling are set up; the engine itself is not implemented yet. The documents describe what version 1 must do.
 
 ## Why another JSON forms library?
 

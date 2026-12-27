@@ -1,64 +1,22 @@
-# NgxFieldwright
+# ngx-fieldwright
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Angular 22 library that turns a JSON definition into an accessible, validated and typed form, built on Signal Forms.
 
-## Code scaffolding
+> **Status:** not implemented yet. See the [project README](../../README.md) and the [documentation](../../docs/README.md) for what version 1 will do.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Development
 
-```bash
-ng generate component component-name
+From the workspace root:
+
+```sh
+pnpm test:watch   # library unit tests (Vitest) in watch mode
+pnpm build:lib    # builds to dist/ngx-fieldwright
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Publishing
 
-```bash
-ng generate --help
+```sh
+pnpm build:lib
+cd dist/ngx-fieldwright
+pnpm publish
 ```
-
-## Building
-
-To build the library, run:
-
-```bash
-ng build ngx-fieldwright
-```
-
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
-
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-
-   ```bash
-   cd dist/ngx-fieldwright
-   ```
-
-2. Run the `pnpm publish` command to publish your library to the npm registry:
-   ```bash
-   pnpm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

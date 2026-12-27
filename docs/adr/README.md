@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Each significant choice is recorded here with its alternatives and its cost. A decision stays **Proposed** until it is approved; then its status changes to **Accepted**. A later decision that reverses one marks it **Superseded** and links to the new record.
+Each significant choice is recorded here with its alternatives and its cost. A decision stays **Proposed** until it is approved; then its status changes to **Accepted**, or to **Rejected** if it is turned down (the record stays, so the option is known to have been considered). Accepted records are not edited; a later decision that reverses one marks it **Superseded** and links to the new record.
 
 | ADR                                   | Decision                                                 | Status   |
 | ------------------------------------- | -------------------------------------------------------- | -------- |

@@ -1,6 +1,6 @@
 # ADR NNNN: Title
 
-- **Status:** Proposed | Accepted | Superseded by [NNNN](NNNN-slug.md)
+- **Status:** Proposed | Accepted | Rejected | Superseded by [NNNN](NNNN-slug.md)
 - **Date:** YYYY-MM-DD
 
 ## Context

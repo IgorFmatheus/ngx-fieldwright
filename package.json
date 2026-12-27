@@ -11,7 +11,7 @@
     "test": "ng test ngx-fieldwright --no-watch && ng test demo --no-watch",
     "test:watch": "ng test ngx-fieldwright",
     "e2e": "playwright test",
-    "lint": "ng lint",
+    "lint": "ng lint && eslint e2e playwright.config.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p e2e/tsconfig.json",
