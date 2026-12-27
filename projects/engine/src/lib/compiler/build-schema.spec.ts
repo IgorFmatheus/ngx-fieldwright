@@ -310,25 +310,6 @@ describe('buildSchema', () => {
     });
   });
 
-  describe('cross-field rules (6.5)', () => {
-    it('skips valueFrom until RF-05', () => {
-      const form = compile(
-        definition(
-          { kind: 'date', name: 'startDate', label: 'Start' },
-          {
-            kind: 'date',
-            name: 'endDate',
-            label: 'End',
-            rules: [{ op: 'greaterThan', valueFrom: 'startDate' }],
-          },
-        ),
-      );
-      expect(
-        form.set('startDate', '2026-06-01').set('endDate', '2026-01-01').messages('endDate'),
-      ).toEqual([]);
-    });
-  });
-
   describe('createForm (6.6)', () => {
     it('returns the model and the form', () => {
       const { model, form } = TestBed.runInInjectionContext(() =>

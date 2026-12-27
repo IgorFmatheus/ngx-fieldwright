@@ -181,6 +181,7 @@ Without `message`, a failed rule reports one of these. `{value}` is written for 
 - **A select value** shows the option's label, not the stored value.
 - **Text values** are quoted, **lists** are joined with commas, and **`between`** reads "{min} and {max}".
 - **The unit is singular** when the number is 1: "1 character", "1 decimal place".
+- **With `valueFrom`**, `{value}` is the other field's label: "End date must be after Start date". When the other field is empty or hidden, the rule reports nothing.
 
 | Rule                             | Applies to           | Message                                                              |
 | -------------------------------- | -------------------- | -------------------------------------------------------------------- |
@@ -206,6 +207,8 @@ Without `message`, a failed rule reports one of these. `{value}` is written for 
 | `notEquals`                      | Age reading          | {label}: the age cannot be {value}                                   |
 | `equals`                         | Other kinds          | {label} must be {value}                                              |
 | `notEquals`                      | Other kinds          | {label} cannot be {value}                                            |
+| `equals` with `valueFrom`        | Any kind             | {label} must match {value}                                           |
+| `notEquals` with `valueFrom`     | Any kind             | {label} must differ from {value}                                     |
 | `equals` true, `notEquals` false | Checkbox             | {label} must be checked                                              |
 | `equals` false, `notEquals` true | Checkbox             | {label} must be unchecked                                            |
 | `in`                             | Text, number, select | {label} must be one of: {value}                                      |

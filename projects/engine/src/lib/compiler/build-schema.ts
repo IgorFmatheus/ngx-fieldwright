@@ -11,7 +11,12 @@ import {
 } from '@angular/forms/signals';
 
 import type { ValueOp } from '../definition/operators';
-import { buildFieldIndex, type IndexedField } from '../definition/references';
+import {
+  buildFieldIndex,
+  resolveReference,
+  type FieldIndex,
+  type IndexedField,
+} from '../definition/references';
 import type { FormDefinition } from '../definition/schema/definition.schema';
 import type { ValueField } from '../definition/schema/field.schema';
 import type { ValueRule } from '../definition/schema/rule.schema';
@@ -68,7 +73,8 @@ interface CompiledRule {
   readonly identity: RuleIdentity;
   readonly message: string;
   readonly when?: CompiledCondition;
-  readonly passes: (value: FieldValue, today: string) => boolean;
+  /** True when the value passes, read against the live form for cross-field rules. */
+  readonly passes: (value: FieldValue, context: ConditionContext) => boolean;
 }
 
 interface CompiledField {
@@ -104,10 +110,11 @@ function compileRule(
   entry: IndexedField & { field: ValueField },
   rule: ValueRule,
   index: number,
+  fields: FieldIndex,
   compile: (condition: NonNullable<ValueRule['when']>) => CompiledCondition,
   options: CompileOptions,
   formatter: ValueFormatter,
-): CompiledRule | null {
+): CompiledRule {
   const { field } = entry;
   const when = rule.when ? compile(rule.when) : undefined;
 
@@ -122,23 +129,38 @@ function compileRule(
     };
   }
 
-  // Cross-field comparison arrives with RF-05; until then such rules report nothing.
-  if ('valueFrom' in rule && rule.valueFrom !== undefined) return null;
-
   const messageField = {
     kind: field.kind,
     label: field.label,
     options: field.kind === 'select' ? field.options : undefined,
   };
+  const template = rule.message ?? defaultTemplate(messageField, rule);
+
+  if ('valueFrom' in rule && rule.valueFrom !== undefined) {
+    // RF-02 guarantees the reference resolves to another field of the same kind.
+    const source = resolveReference(fields, rule.valueFrom, entry.scope);
+    if (!source) throw new Error(`Unknown field "${rule.valueFrom}" in valueFrom`);
+    const { op } = rule;
+    return {
+      identity: { index, op },
+      // `{value}` is the other field's label, so the message does not change while typing.
+      message: interpolate(template, field.label, source.field.label),
+      when,
+      passes: (value, context) => {
+        // No limit, no error: an empty or hidden source never fails the rule.
+        if (!context.states.isVisible(source.path)) return true;
+        const limit = context.valueOf(source.path);
+        if (isEmptyValue(field.kind, limit)) return true;
+        return holds(field.kind, { op, value: limit }, value, context.today);
+      },
+    };
+  }
+
   return {
     identity: { index, op: rule.op },
-    message: interpolate(
-      rule.message ?? defaultTemplate(messageField, rule),
-      field.label,
-      formatter.ruleValue(messageField, rule),
-    ),
+    message: interpolate(template, field.label, formatter.ruleValue(messageField, rule)),
     when,
-    passes: (value, today) => holds(field.kind, rule, value, today),
+    passes: (value, context) => holds(field.kind, rule, value, context.today),
   };
 }
 
@@ -165,7 +187,8 @@ function pathAt(root: SchemaPath<FormValue>, path: string): SchemaPath<FieldValu
  * A Signal Forms schema for a definition. `visibleWhen` becomes `hidden()` (a hidden group hides
  * its fields, and hidden fields are not validated); `required` and `requiredWhen` become
  * `required()`, never true for a hidden field (RF-04). Each value field gets one validator that
- * runs its value rules in definition order and reports one `RuleError` per failure (RF-03).
+ * runs its value rules in definition order and reports one `RuleError` per failure (RF-03);
+ * a rule with `valueFrom` compares with another field's current value (RF-05).
  * Throws when the definition names a validator the options do not register.
  */
 export function buildSchema(
@@ -208,10 +231,10 @@ export function buildSchema(
 
     if (!field.rules?.length) continue;
     const valueEntry = entry as IndexedField & { field: ValueField };
-    const rules = field.rules
-      .map((rule, i) => compileRule(valueEntry, rule, i, compile, options, formatter))
-      .filter((rule): rule is CompiledRule => rule !== null);
-    if (rules.length > 0) fields.push({ path: entry.path, kind: field.kind, rules });
+    const rules = field.rules.map((rule, i) =>
+      compileRule(valueEntry, rule, i, index, compile, options, formatter),
+    );
+    fields.push({ path: entry.path, kind: field.kind, rules });
   }
 
   return (root) => {
@@ -260,7 +283,7 @@ export function buildSchema(
         const errors: (RuleError & ValidationError.WithoutFieldTree)[] = [];
         for (const rule of field.rules) {
           if (rule.when && !evaluateCondition(rule.when, conditions)) continue;
-          if (!rule.passes(value, today())) {
+          if (!rule.passes(value, conditions)) {
             errors.push({ kind: 'fw.rule', message: rule.message, rule: rule.identity });
           }
         }

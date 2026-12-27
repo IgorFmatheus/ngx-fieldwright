@@ -54,6 +54,8 @@ export const DEFAULT_MESSAGES = {
   multipleOf: '{label} must be a multiple of {value}',
   accepted: 'You must accept {label}',
   required: '{label} is required',
+  matches: '{label} must match {value}',
+  differs: '{label} must differ from {value}',
   format: {
     email: '{label} is not a valid email address',
     phone: '{label} must be a phone number starting with + and the country code',
@@ -72,6 +74,8 @@ export const DEFAULT_MESSAGES = {
   checkbox: Record<'checked' | 'unchecked', string>;
   format: Record<Format, string>;
   required: string;
+  matches: string;
+  differs: string;
 } & Record<Exclude<ValueOp, ComparisonOp | 'format'>, string>;
 
 /** How a format reads inside a message, for `{value}`. */
@@ -106,6 +110,9 @@ export function defaultTemplate(field: MessageField, rule: OperatorRule): string
   const { op } = rule;
   const read = 'read' in rule ? rule.read : undefined;
   const value: unknown = 'value' in rule ? rule.value : undefined;
+  const fromField = 'valueFrom' in rule && rule.valueFrom !== undefined;
+  if (fromField && op === 'equals') return DEFAULT_MESSAGES.matches;
+  if (fromField && op === 'notEquals') return DEFAULT_MESSAGES.differs;
   if (read === 'age' && op in DEFAULT_MESSAGES.age) {
     return DEFAULT_MESSAGES.age[op as keyof typeof DEFAULT_MESSAGES.age];
   }
