@@ -30,6 +30,11 @@ A value field with `required: true` SHALL be required at all times, and a field 
 - **WHEN** a date field `contractEnd` has `requiredWhen: { "field": "contractType", "op": "equals", "value": "fixedTerm" }` and is empty
 - **THEN** it is required and reports the required error while `contractType` is "fixedTerm", and it is optional with no error while `contractType` is "openEnded"
 
+#### Scenario: Both required and requiredWhen
+
+- **WHEN** a field has `required: true` and a `requiredWhen` whose condition does not hold
+- **THEN** the field is required, because either one is enough
+
 ### Requirement: What counts as empty for required
 
 A required field SHALL count as empty when its text is empty or only whitespace, its number or select is null, its date is empty or not a valid date, or its checkbox is unchecked. A required checkbox therefore has to be checked.

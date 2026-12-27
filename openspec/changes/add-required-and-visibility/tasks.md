@@ -12,7 +12,7 @@
 
 ## 3. Required
 
-- [ ] 3.1 Register `required()` for `required: true` and `requiredWhen`, with the default or custom message and the visibility folded into `when`. Verify: form tests for "Name is required", the legal guardian's `requiredMessage`, no error once filled, `contractEnd` required only for "fixedTerm", and `required()` false while the field is hidden.
+- [ ] 3.1 Register `required()` for `required: true` and `requiredWhen`, with the default or custom message and the visibility folded into `when`. Verify: form tests for "Name is required", the legal guardian's `requiredMessage`, no error once filled, `contractEnd` required only for "fixedTerm", a field with both `required: true` and a false `requiredWhen` still required, and `required()` false while the field is hidden.
 - [ ] 3.2 Add the validator for whitespace-only text and invalid dates. Verify: form tests where `"   "` reports exactly one `required` error, `0` in a required number reports none, and a required checkbox reports "Terms is required" until checked.
 
 ## 4. Conditions on states
