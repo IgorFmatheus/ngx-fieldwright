@@ -118,7 +118,7 @@ The engine SHALL apply `minLength`, `maxLength` and `exactLength` to text fields
 
 ### Requirement: Format rules
 
-The engine SHALL apply `format` to text fields using checks built into the engine, never a pattern from the definition. **email** needs one `@`, text before it, a dotted domain after it and no spaces; **url** is an absolute `http` or `https` address with a host; **letters** allows letters of any alphabet and spaces; **digits** allows only 0 to 9. The Brazilian formats follow in the next two requirements.
+The engine SHALL apply `format` to text fields using checks built into the engine, never a pattern from the definition. **email** needs one `@`, text before it, a dotted domain after it and no spaces; **url** is an absolute `http` or `https` address with a host; **letters** allows letters of any alphabet and spaces; **digits** allows only 0 to 9. Phone, CEP, CPF and CNPJ follow in the next two requirements.
 
 #### Scenario: Each format has an accepted and a rejected value
 
@@ -128,7 +128,7 @@ The engine SHALL apply `format` to text fields using checks built into the engin
   | Format  | Accepted                | Rejected             |
   | ------- | ----------------------- | -------------------- |
   | email   | `ana@example.com`       | `ana@example`        |
-  | phone   | `(11) 91234-5678`       | `1234-5678`          |
+  | phone   | `+55 11 91234-5678`     | `91234-5678`         |
   | url     | `https://example.com/a` | `ftp://example.com`  |
   | letters | `Ana Luíza`             | `Ana2`               |
   | digits  | `0123`                  | `12a`                |
@@ -137,14 +137,14 @@ The engine SHALL apply `format` to text fields using checks built into the engin
   | cnpj    | `12.ABC.345/01DE-35`    | `12.ABC.345/01DE-34` |
   | cep     | `01310-100`             | `0131-0100`          |
 
-### Requirement: Brazilian phone and CEP formats
+### Requirement: Phone and CEP formats
 
-The engine SHALL accept as **phone** 10 or 11 digits with the area code, optionally preceded by `+55`, ignoring spaces, parentheses and hyphens; and as **cep** 8 digits, bare or masked as `00000-000`.
+The engine SHALL accept as **phone** an international number in E.164 form: `+`, a country code that does not start with 0, and 8 to 15 digits in total, ignoring spaces, parentheses, dots and hyphens. It SHALL accept as **cep** 8 digits, bare or masked as `00000-000`.
 
-#### Scenario: Phone with country code
+#### Scenario: International phone numbers
 
 - **WHEN** a text field has `{ "op": "format", "value": "phone" }`
-- **THEN** "+55 11 91234-5678" and "1132345678" are accepted, and "+1 415 555 0100" is rejected
+- **THEN** "+55 (11) 91234-5678" and "+1 415-555-0100" are accepted, and "(11) 91234-5678" (no country code), "+0 123 4567" and "+55 1234567890123456" are rejected
 
 ### Requirement: CPF and CNPJ check digits
 

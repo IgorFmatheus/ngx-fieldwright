@@ -113,7 +113,7 @@ Each format is a small function in `compiler/rules/formats.ts`. The regular expr
 - **CPF and CNPJ** use the mod-11 check digits.
 - **CNPJ** maps each character to `charCode − 48`, so digits keep their value and `A` becomes 17. This covers the numeric and the alphanumeric CNPJ with one algorithm.
 - **Email** is a pragmatic check, not RFC 5322.
-- **Phone** is Brazilian, consistent with CPF, CNPJ and CEP.
+- **Phone** is E.164: after removing spaces, parentheses, dots and hyphens, `+` followed by 8 to 15 digits, the first not 0. It checks the shape, not whether the number exists or the country code is assigned.
 
 ### 8. Messages
 
@@ -147,6 +147,6 @@ compiler/
 
 - **[Signal Forms is new and still moving]** → Only `form`, `schema`, `validate`, `ValidationError` and `FieldContext.valueOf` are used, all `@publicApi 22.0`. The adapter is one file.
 - **[The `is` stand-in gives wrong answers for conditions on visibility]** → It is documented in the spec as temporary, tested as such, and replaced by RF-04, which is next on the roadmap.
-- **[Phone format is Brazilian only]** → Recorded in the spec. An international format can be added later as a new `format` value, without changing this one.
+- **[E.164 needs the country code]** → A Brazilian user typing "(11) 91234-5678" without `+55` is rejected; the default message says the number must start with `+` and the country code. A field component may prefill `+55` (RF-01). A national-only format can be added later as a new `format` value.
 - **[Untyped model (`FormValue`)]** → The compiler owns the casts and the tests cover them. The public API exposes `FormValue` and no `any`.
 - **[Lists of default messages grow with the catalogue]** → A test asserts that every operator, every format and the age reading have a default template, so a new operator cannot ship without one.
