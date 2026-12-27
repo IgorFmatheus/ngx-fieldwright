@@ -12,12 +12,12 @@ Angular 22 library that turns a JSON definition into an accessible, validated an
 
 ## Commands
 
-Node version is pinned in `.nvmrc` (fnm switches automatically).
+Package manager: pnpm (version pinned in `package.json` `packageManager`). Node version is pinned in `.nvmrc` (fnm switches automatically). Build scripts of dependencies are allowed or denied in `pnpm-workspace.yaml` (`allowBuilds`).
 
-- `npm start`: serve the demo on http://localhost:4200
-- `npm test`: Vitest for library and demo (`npm run test:watch` for the library in watch mode)
-- `npm run e2e`: Playwright (starts the demo itself)
-- `npm run lint`, `npm run format`, `npm run check` (format, lint, test, build)
+- `pnpm start`: serve the demo on http://localhost:4200
+- `pnpm test`: Vitest for library and demo (`pnpm test:watch` for the library in watch mode)
+- `pnpm e2e`: Playwright (starts the demo itself)
+- `pnpm lint`, `pnpm format`, `pnpm check` (format, lint, test, build)
 
 ## Rules
 

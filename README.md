@@ -63,25 +63,25 @@ Generating forms from JSON is not new. Angular has an [official guide](https://a
 
 ## Development
 
-Requirements: Node.js 24.15+ or 26 (the version is pinned in [`.nvmrc`](.nvmrc); [fnm](https://github.com/Schniz/fnm) or nvm pick it up) and npm.
+Requirements: Node.js 24.15+ or 26 (the version is pinned in [`.nvmrc`](.nvmrc); [fnm](https://github.com/Schniz/fnm) or nvm pick it up) and [pnpm](https://pnpm.io/) 12 (the version is pinned in `package.json`).
 
 ```sh
-npm ci
-npx playwright install chromium   # once, for end-to-end tests
-npm start                          # demo on http://localhost:4200
+pnpm install
+pnpm exec playwright install chromium   # once, for end-to-end tests
+pnpm start                               # demo on http://localhost:4200
 ```
 
 | Command              | What it does                                                |
 | -------------------- | ----------------------------------------------------------- |
-| `npm start`          | Serves the demo, which imports the library from source      |
-| `npm test`           | Runs the Vitest unit tests for the library and the demo     |
-| `npm run test:watch` | Runs the library tests in watch mode                        |
-| `npm run e2e`        | Runs the Playwright end-to-end and axe accessibility tests  |
-| `npm run lint`       | Runs ESLint, including the untrusted-input rules            |
-| `npm run format`     | Formats the code with Prettier                              |
-| `npm run build`      | Builds the library to `dist/ngx-fieldwright`, then the demo |
-| `npm run check`      | Format check, lint, tests and build, as in CI               |
-| `npx openspec list`  | Lists the OpenSpec changes in progress                      |
+| `pnpm start`         | Serves the demo, which imports the library from source      |
+| `pnpm test`          | Runs the Vitest unit tests for the library and the demo     |
+| `pnpm test:watch`    | Runs the library tests in watch mode                        |
+| `pnpm e2e`           | Runs the Playwright end-to-end and axe accessibility tests  |
+| `pnpm lint`          | Runs ESLint, including the untrusted-input rules            |
+| `pnpm format`        | Formats the code with Prettier                              |
+| `pnpm build`         | Builds the library to `dist/ngx-fieldwright`, then the demo |
+| `pnpm check`         | Format check, lint, tests and build, as in CI               |
+| `pnpm openspec list` | Lists the OpenSpec changes in progress                      |
 
 ## Security
 
