@@ -43,6 +43,25 @@ openspec/              specs and changes
 
 The workspace uses the Angular CLI, not Nx ([ADR 0005](adr/0005-angular-cli-workspace.md)).
 
+## Compiling a form
+
+The compiler turns a validated definition into a Signal Forms model and schema:
+
+```ts
+const result = parseDefinition(json, { validators: Object.keys(validators) });
+if (result.ok) {
+  const { model, form } = createForm(result.definition, {
+    today: todaySignal, // YYYY-MM-DD, or a signal holding it; the engine never reads the clock
+    locale: 'pt-BR', // dates and numbers inside messages; defaults to en-US
+    validators, // { name: { message, check(value) } }
+  });
+}
+```
+
+- **`buildModel` and `buildSchema`** are the two pieces `createForm` uses. An application can call them directly to compose the compiled schema with its own Signal Forms logic.
+- **Each value field gets one validator**, which reports one error per failed rule, in definition order. Every error has `kind: 'fw.rule'`, the final `message` and the rule it comes from; `isRuleError` recognises them.
+- **Operators are plain functions**, shared by value rules and conditions, and tested without Angular.
+
 ## Where state lives
 
 - **Form state:** in the model signal, local to each form ([ADR 0001](adr/0001-signal-forms.md)).

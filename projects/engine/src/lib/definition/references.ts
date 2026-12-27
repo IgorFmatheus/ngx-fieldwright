@@ -1,6 +1,6 @@
-import { createIssue, type DefinitionIssue, type DefinitionPath } from '../issues';
-import type { FormDefinition } from '../schema/definition.schema';
-import type { FieldDefinition } from '../schema/field.schema';
+import { createIssue, type DefinitionIssue, type DefinitionPath } from './issues';
+import type { FormDefinition } from './schema/definition.schema';
+import type { FieldDefinition } from './schema/field.schema';
 
 /** A set of sibling fields: the root's fields or one group's fields. */
 export interface Scope {

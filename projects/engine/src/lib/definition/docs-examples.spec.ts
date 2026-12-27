@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { DEFAULT_MESSAGES } from '../compiler/messages';
 import { DEFAULT_DEFINITION_LIMITS } from './limits';
 import { expectValid } from './testing/expect-issues';
 
@@ -49,5 +50,31 @@ describe('documentation examples', () => {
     expect(rows.get('Nesting of composite conditions (`all` / `any`)')).toBe(
       `${DEFAULT_DEFINITION_LIMITS.maxConditionDepth} levels`,
     );
+  });
+});
+
+describe('default messages documentation', () => {
+  /** Every template string in the catalogue, flattened. */
+  const templates = (value: unknown): string[] =>
+    typeof value === 'string'
+      ? [value]
+      : Object.values(value as Record<string, unknown>).flatMap(templates);
+
+  it('lists exactly the messages of the catalogue', () => {
+    const doc = readDoc('docs/validation-rules.md');
+    const section = doc.slice(
+      doc.indexOf('### Default messages'),
+      doc.indexOf('## Where the message appears'),
+    );
+    const documented = new Set(
+      section
+        .split(/\r?\n/)
+        .filter(
+          (line) => line.startsWith('|') && !line.startsWith('| Rule') && !line.startsWith('| -'),
+        )
+        .map((line) => line.split('|')[3].trim())
+        .filter((message) => message !== 'The message given when the validator was registered'),
+    );
+    expect(documented).toEqual(new Set(templates(DEFAULT_MESSAGES)));
   });
 });

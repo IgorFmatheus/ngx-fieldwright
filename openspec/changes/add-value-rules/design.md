@@ -72,6 +72,7 @@ interface RuleError extends ValidationError {
 - **One `kind` for every value rule,** with the identity in `rule`. The renderer shows `message` and needs nothing else.
 - **RF-12 can trace an error back to its rule** through `rule.index`.
 - **RF-04 adds `fw.required`** as a separate kind.
+- **`isRuleError(error)`** is exported as a type guard, so an application can pick the engine's errors out of `errors()` without a cast.
 
 ### 4. Options
 
@@ -185,12 +186,14 @@ Comparisons with `today` read better as their own sentences:
 | `cnpj`    | {label} is not a valid CNPJ                                          |
 | `cep`     | {label} is not a valid CEP                                           |
 
+The age reading also accepts `equals` and `notEquals` (allowed by RF-02), with "{label}: the age must be {value}" and "{label}: the age cannot be {value}".
+
 RF-04 adds "{label} is required" for the required rule, replaced by `requiredMessage`.
 
 #### How `{value}` is written
 
 - **Numbers** use `Intl.NumberFormat(locale)`, so 100000 reads "100,000" in `en-US`.
-- **Dates** use `Intl.DateTimeFormat(locale)` with the short date style, read as a calendar day with no time-zone shift. `"today"` reads "today".
+- **Dates** use `Intl.DateTimeFormat(locale)` as numeric day, month and year (`1/15/2026` in `en-US`, `15/01/2026` in `pt-BR`), read as a calendar day with no time-zone shift. `"today"` reads "today".
 - **Select values** show the option's **label**, not the stored value, because the stored value may be a code the user never sees.
 - **Lists** are joined with ", ", each item written as above.
 - **`between`** reads "{min} and {max}".

@@ -19,7 +19,7 @@ import {
   type FieldIndex,
   type IndexedField,
   type Scope,
-} from './field-index';
+} from '../references';
 
 export interface SemanticOptions {
   readonly limits: DefinitionLimits;

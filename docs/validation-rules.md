@@ -152,6 +152,77 @@ Computing an age is the field's job, not the rule's. Each field kind declares wh
 
 Someone who turns 18 today passes. Today's date is provided by the application, so tests do not depend on the day they run, and the server checks again.
 
+### Formats
+
+The checks are written in the engine; a definition can only name them.
+
+| Format    | Accepts                                                                                                                             |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `email`   | One `@`, text before it, a domain with at least one dot after it, no spaces                                                         |
+| `phone`   | E.164: `+`, a country code not starting with 0, 8 to 15 digits; spaces, parentheses, dots and hyphens ignored                       |
+| `url`     | An absolute `http` or `https` address with a host                                                                                   |
+| `letters` | Letters of any alphabet, including accented ones, and spaces                                                                        |
+| `digits`  | The digits 0 to 9 only                                                                                                              |
+| `cpf`     | 11 digits, bare or as `000.000.000-00`, with valid check digits                                                                     |
+| `cnpj`    | 14 characters, bare or as `00.000.000/0000-00`, with valid check digits; the first 12 may be upper-case letters (alphanumeric CNPJ) |
+| `cep`     | 8 digits, bare or as `00000-000`                                                                                                    |
+
+A CPF or CNPJ made of one repeated character is rejected.
+
+### Default messages
+
+Without `message`, a failed rule reports one of these. `{value}` is written for the reader:
+
+- **Numbers and dates** follow the locale (`100,000` and `1/15/2026` in `en-US`), and `"today"` reads "today".
+- **A select value** shows the option's label, not the stored value.
+- **Text values** are quoted, **lists** are joined with commas, and **`between`** reads "{min} and {max}".
+- **The unit is singular** when the number is 1: "1 character", "1 decimal place".
+
+| Rule                             | Applies to           | Message                                                              |
+| -------------------------------- | -------------------- | -------------------------------------------------------------------- |
+| `greaterThan`                    | Number               | {label} must be greater than {value}                                 |
+| `greaterOrEqual`                 | Number               | {label} must be at least {value}                                     |
+| `lessThan`                       | Number               | {label} must be less than {value}                                    |
+| `lessOrEqual`                    | Number               | {label} must be at most {value}                                      |
+| `between`                        | Number and date      | {label} must be between {value}                                      |
+| `greaterThan`                    | Date                 | {label} must be after {value}                                        |
+| `greaterOrEqual`                 | Date                 | {label} must be on or after {value}                                  |
+| `lessThan`                       | Date                 | {label} must be before {value}                                       |
+| `lessOrEqual`                    | Date                 | {label} must be on or before {value}                                 |
+| `greaterThan` `"today"`          | Date                 | {label} must be a future date                                        |
+| `greaterOrEqual` `"today"`       | Date                 | {label} cannot be a past date                                        |
+| `lessThan` `"today"`             | Date                 | {label} must be a past date                                          |
+| `lessOrEqual` `"today"`          | Date                 | {label} cannot be a future date                                      |
+| `greaterThan`                    | Age reading          | {label}: the age must be over {value}                                |
+| `greaterOrEqual`                 | Age reading          | {label}: the age must be at least {value}                            |
+| `lessThan`                       | Age reading          | {label}: the age must be under {value}                               |
+| `lessOrEqual`                    | Age reading          | {label}: the age must be at most {value}                             |
+| `between`                        | Age reading          | {label}: the age must be between {value}                             |
+| `equals`                         | Age reading          | {label}: the age must be {value}                                     |
+| `notEquals`                      | Age reading          | {label}: the age cannot be {value}                                   |
+| `equals`                         | Other kinds          | {label} must be {value}                                              |
+| `notEquals`                      | Other kinds          | {label} cannot be {value}                                            |
+| `equals` true, `notEquals` false | Checkbox             | {label} must be checked                                              |
+| `equals` false, `notEquals` true | Checkbox             | {label} must be unchecked                                            |
+| `in`                             | Text, number, select | {label} must be one of: {value}                                      |
+| `notIn`                          | Text, number, select | {label} cannot be: {value}                                           |
+| `minLength`                      | Text                 | {label} must have at least {value} characters                        |
+| `maxLength`                      | Text                 | {label} must have at most {value} characters                         |
+| `exactLength`                    | Text                 | {label} must have exactly {value} characters                         |
+| `integer`                        | Number               | {label} must be a whole number                                       |
+| `maxDecimals`                    | Number               | {label} can have at most {value} decimal places                      |
+| `multipleOf`                     | Number               | {label} must be a multiple of {value}                                |
+| `accepted`                       | Checkbox             | You must accept {label}                                              |
+| `format` email                   | Text                 | {label} is not a valid email address                                 |
+| `format` phone                   | Text                 | {label} must be a phone number starting with + and the country code  |
+| `format` url                     | Text                 | {label} is not a valid web address starting with http:// or https:// |
+| `format` letters                 | Text                 | {label} can only contain letters and spaces                          |
+| `format` digits                  | Text                 | {label} can only contain digits                                      |
+| `format` cpf                     | Text                 | {label} is not a valid CPF                                           |
+| `format` cnpj                    | Text                 | {label} is not a valid CNPJ                                          |
+| `format` cep                     | Text                 | {label} is not a valid CEP                                           |
+| `validator`                      | Any kind             | The message given when the validator was registered                  |
+
 ## Where the message appears
 
 The field's own component shows the error, right below the control. The engine uses no toast, no modal and no error summary at the top.

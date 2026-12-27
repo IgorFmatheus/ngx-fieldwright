@@ -1,5 +1,5 @@
 import { definitionSchema } from './schema/definition.schema';
-import { buildFieldIndex, resolveReference } from './semantics/field-index';
+import { buildFieldIndex, resolveReference } from './references';
 import { expectIssues, expectValid } from './testing/expect-issues';
 import {
   customerSignup,
