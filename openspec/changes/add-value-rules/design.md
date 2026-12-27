@@ -117,17 +117,73 @@ Each format is a small function in `compiler/rules/formats.ts`. The regular expr
 
 ### 8. Messages
 
-- **`compiler/messages.ts` holds the default English catalogue,** one template per operator and one per format. For example:
-  - `greaterOrEqual` on a number: "{label} must be at least {value}";
-  - the same on a date: "{label} must be on or after {value}";
-  - on the age reading: "{label}: age must be at least {value}".
-- **`{value}` is formatted per kind:**
-  - dates with `Intl.DateTimeFormat(locale)`;
-  - `today` as "today";
-  - lists joined with ", ";
-  - `between` as "{min} and {max}".
-- **Replacement is a single pass over the template,** so a label containing `{value}` is not expanded again.
-- **The catalogue is exported read-only,** for the docs and for RF-12.
+`compiler/messages.ts` holds the default English catalogue. It is exported read-only, for the docs and for RF-12. A rule's own `message` always replaces the default.
+
+#### Default messages
+
+The template is chosen by operator and by what is compared: a number, a date, the age reading, or another kind.
+
+| Operator         | Number                               | Date                                 | Age reading (`read: "age"`)               |
+| ---------------- | ------------------------------------ | ------------------------------------ | ----------------------------------------- |
+| `greaterThan`    | {label} must be greater than {value} | {label} must be after {value}        | {label}: the age must be over {value}     |
+| `greaterOrEqual` | {label} must be at least {value}     | {label} must be on or after {value}  | {label}: the age must be at least {value} |
+| `lessThan`       | {label} must be less than {value}    | {label} must be before {value}       | {label}: the age must be under {value}    |
+| `lessOrEqual`    | {label} must be at most {value}      | {label} must be on or before {value} | {label}: the age must be at most {value}  |
+| `between`        | {label} must be between {value}      | {label} must be between {value}      | {label}: the age must be between {value}  |
+
+Comparisons with `today` read better as their own sentences:
+
+| Operator with `"today"` | Message                         |
+| ----------------------- | ------------------------------- |
+| `greaterThan`           | {label} must be a future date   |
+| `greaterOrEqual`        | {label} cannot be a past date   |
+| `lessThan`              | {label} must be a past date     |
+| `lessOrEqual`           | {label} cannot be a future date |
+
+| Operator    | Text, number, select, date      | Checkbox                                                            |
+| ----------- | ------------------------------- | ------------------------------------------------------------------- |
+| `equals`    | {label} must be {value}         | `true`: {label} must be checked; `false`: {label} must be unchecked |
+| `notEquals` | {label} cannot be {value}       | `true`: {label} must be unchecked; `false`: {label} must be checked |
+| `in`        | {label} must be one of: {value} | —                                                                   |
+| `notIn`     | {label} cannot be: {value}      | —                                                                   |
+
+| Operator      | Message                                             |
+| ------------- | --------------------------------------------------- |
+| `minLength`   | {label} must have at least {value} characters       |
+| `maxLength`   | {label} must have at most {value} characters        |
+| `exactLength` | {label} must have exactly {value} characters        |
+| `integer`     | {label} must be a whole number                      |
+| `maxDecimals` | {label} can have at most {value} decimal places     |
+| `multipleOf`  | {label} must be a multiple of {value}               |
+| `accepted`    | You must accept {label}                             |
+| `validator`   | The message given when the validator was registered |
+
+| Format    | Message                                                              |
+| --------- | -------------------------------------------------------------------- |
+| `email`   | {label} is not a valid email address                                 |
+| `phone`   | {label} must be a phone number starting with + and the country code  |
+| `url`     | {label} is not a valid web address starting with http:// or https:// |
+| `letters` | {label} can only contain letters and spaces                          |
+| `digits`  | {label} can only contain digits                                      |
+| `cpf`     | {label} is not a valid CPF                                           |
+| `cnpj`    | {label} is not a valid CNPJ                                          |
+| `cep`     | {label} is not a valid CEP                                           |
+
+RF-04 adds "{label} is required" for the required rule, replaced by `requiredMessage`.
+
+#### How `{value}` is written
+
+- **Numbers** use `Intl.NumberFormat(locale)`, so 100000 reads "100,000" in `en-US`.
+- **Dates** use `Intl.DateTimeFormat(locale)` with the short date style, read as a calendar day with no time-zone shift. `"today"` reads "today".
+- **Select values** show the option's **label**, not the stored value, because the stored value may be a code the user never sees.
+- **Lists** are joined with ", ", each item written as above.
+- **`between`** reads "{min} and {max}".
+- **Singular:** when the number is 1, "characters" and "decimal places" become "character" and "decimal place". This is the only plural rule: the catalogue is English only.
+- **Text values** are quoted with straight double quotes: {label} cannot be "admin".
+
+#### Replacement
+
+Replacement is a single pass over the template: a label containing `{value}` is not expanded again, and the result is plain text, never markup.
 
 ### 9. Where the code goes
 

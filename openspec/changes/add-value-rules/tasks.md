@@ -23,8 +23,8 @@
 
 ## 4. Messages
 
-- [ ] 4.1 Add the default English catalogue for every operator, format and the age reading. Verify: a test that iterates `VALUE_OPS` and `FORMATS` and fails if a template is missing.
-- [ ] 4.2 Implement `{label}`/`{value}` replacement in one pass, with value formatting per kind and locale dates. Verify: tests for a custom message with both variables, a list value, a `between` value, a format display name, a date in `en-US` (`1/15/2026`) and in `pt-BR` (`15/01/2026`), `today`, a label containing `{value}`, and a label `<b>Name</b>` kept as text.
+- [ ] 4.1 Add the default English catalogue from design section 8, for every operator, format, `today` comparison, checkbox equality and the age reading. Verify: a test that iterates `VALUE_OPS` and `FORMATS` and fails if a template is missing, and one test per table row asserting the exact sentence.
+- [ ] 4.2 Implement `{label}`/`{value}` replacement in one pass, with value formatting per kind and locale dates. Verify: tests for a custom message with both variables, a list value, a `between` value, a format display name, a date in `en-US` (`1/15/2026`) and in `pt-BR` (`15/01/2026`), `today`, a label containing `{value}`, a label `<b>Name</b>` kept as text, a select shown by its option label, a number in `en-US` ("100,000"), a quoted text value, and the singular "1 character" and "1 decimal place".
 - [ ] 4.3 Use the custom `message` when present, otherwise the default. Verify: tests for "The legal guardian must be 18 or older" and the default "Age must be at least 18".
 
 ## 5. Conditions

@@ -245,6 +245,35 @@ Each failed rule SHALL report its own message: the rule's `message` when present
 - **WHEN** a text field has `minLength` 8 followed by `format` digits, and the value is "abc"
 - **THEN** the field reports two messages, the length message first
 
+### Requirement: Readable default messages
+
+Default messages SHALL read as plain sentences for each case: comparisons with `"today"` use their own wording (such as "{label} cannot be a future date"), checkbox equality speaks of checked and unchecked, a select value is shown by its option label, numbers use the locale's number format, text values are quoted, and the unit is singular when the number is 1.
+
+#### Scenario: Today wording
+
+- **WHEN** a date field labelled "Birth date" has `{ "op": "lessOrEqual", "value": "today" }` and a future value
+- **THEN** the field reports "Birth date cannot be a future date"
+
+#### Scenario: Select shows the option label
+
+- **WHEN** a select field labelled "Plan" with the option `{ "value": "p1", "label": "Basic" }` has `{ "op": "notEquals", "value": "p1" }` and the value "p1"
+- **THEN** the field reports "Plan cannot be Basic"
+
+#### Scenario: Checkbox equality
+
+- **WHEN** a checkbox labelled "Newsletter" has `{ "op": "equals", "value": false }` and is checked
+- **THEN** the field reports "Newsletter must be unchecked"
+
+#### Scenario: Number format and singular unit
+
+- **WHEN** the locale is `en-US`, a number field labelled "Revenue" has `{ "op": "lessOrEqual", "value": 100000 }` and the value 200000, and a text field labelled "Initial" has `{ "op": "maxLength", "value": 1 }` and the value "AB"
+- **THEN** the fields report "Revenue must be at most 100,000" and "Initial must have at most 1 character"
+
+#### Scenario: Text values are quoted
+
+- **WHEN** a text field labelled "Username" has `{ "op": "notEquals", "value": "admin" }` and the value "admin"
+- **THEN** the field reports "Username cannot be "admin""
+
 ### Requirement: Message variables
 
 Messages SHALL replace `{label}` with the field label and `{value}` with the rule's value: a list joined with commas, a `between` value as "{min} and {max}", a format by its display name (such as "CPF"), a date in the locale's date format, and `"today"` as "today". The result is plain text; replaced values are never interpreted as markup or expanded again.
