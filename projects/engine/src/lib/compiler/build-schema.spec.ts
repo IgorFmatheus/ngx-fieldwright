@@ -311,10 +311,13 @@ describe('buildSchema', () => {
   });
 
   describe('createForm (6.6)', () => {
-    it('returns the model and the form', () => {
-      const { model, form } = TestBed.runInInjectionContext(() =>
-        createForm(definitionOf(customerSignup), { today: '2026-12-27' }),
+    it('returns the definition, the model and the form', () => {
+      const definition = definitionOf(customerSignup);
+      const compiled = TestBed.runInInjectionContext(() =>
+        createForm(definition, { today: '2026-12-27' }),
       );
+      const { model, form } = compiled;
+      expect(compiled.definition).toBe(definition);
       expect(model()).toEqual({ personType: null, companyName: '' });
       form['personType']().value.set('company');
       form['companyName']().value.set('x'.repeat(121));

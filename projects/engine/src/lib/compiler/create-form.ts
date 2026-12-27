@@ -11,8 +11,10 @@ export interface CreateFormOptions extends CompileOptions {
   readonly injector?: Injector;
 }
 
-/** The model signal and the Signal Forms field tree built from a definition. */
+/** The definition, its model signal and the Signal Forms field tree built from it. */
 export interface CompiledForm {
+  /** The definition the form was built from; the renderer draws its fields. */
+  readonly definition: FormDefinition;
   readonly model: WritableSignal<FormValue>;
   readonly form: FieldTree<FormValue>;
 }
@@ -25,6 +27,7 @@ export function createForm(definition: FormDefinition, options: CreateFormOption
   const model = signal(buildModel(definition));
   const schema = buildSchema(definition, options);
   return {
+    definition,
     model,
     form: form(model, schema, options.injector ? { injector: options.injector } : {}),
   };

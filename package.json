@@ -21,10 +21,12 @@
   "private": true,
   "packageManager": "pnpm@12.31.0",
   "dependencies": {
+    "@angular/cdk": "22.3.5",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
+    "@angular/material": "22.3.5",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@ngrx/signals": "^22.0.1",
