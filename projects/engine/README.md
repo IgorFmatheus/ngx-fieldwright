@@ -2,7 +2,7 @@
 
 Angular 22 library that turns a JSON definition into an accessible, validated and typed form, built on Signal Forms.
 
-> **Status:** not implemented yet. See the [project README](../../README.md) and the [documentation](../../docs/README.md) for what version 1 will do.
+Validates the definition, compiles it to Signal Forms (value, required, visibility and cross-field rules) and renders it with Angular Material through `<fw-form>`. See the [project README](../../README.md) for installation, usage and the roadmap, and the [documentation](../../docs/README.md) for the details.
 
 ## Development
 
