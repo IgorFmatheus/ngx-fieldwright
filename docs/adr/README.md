@@ -10,5 +10,6 @@ Each significant choice is recorded here with its alternatives and its cost. A d
 | [0004](0004-zod-as-type-source.md)    | Use Zod as the source of the definition types            | Accepted |
 | [0005](0005-angular-cli-workspace.md) | Use an Angular CLI workspace                             | Accepted |
 | [0006](0006-angular-material.md)      | Draw fields with Angular Material                        | Accepted |
+| [0007](0007-legacy-reconstruction.md) | Rebuild the 2021 patterns in a separate Angular 12 app   | Accepted |
 
 New records copy [template.md](template.md) and take the next number.

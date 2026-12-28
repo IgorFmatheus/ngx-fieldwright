@@ -1,0 +1,29 @@
+// Illustrative reconstruction of a 2021 dynamic forms engine; not the original code.
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+
+body {
+  margin: 0;
+  padding: 1rem 2rem;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 60vh;
+  font-family: monospace;
+}
+
+mat-form-field,
+mat-checkbox {
+  display: block;
+}
+
+.group {
+  margin: 0 0 1rem;
+}

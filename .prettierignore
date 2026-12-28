@@ -9,3 +9,5 @@ blob-report
 .claude/skills
 .agents
 openspec/changes/archive
+legacy/package-lock.json
+legacy/.angular
