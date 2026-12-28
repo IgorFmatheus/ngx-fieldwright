@@ -6,7 +6,8 @@ Angular 22 library that turns a JSON definition into an accessible, validated an
 
 - `projects/engine/`: the `ngx-fieldwright` library (published to npm). Planned folders: `src/lib/definition/` (Zod schema, reference checks, versions), `src/lib/compiler/` (`buildModel`, `buildSchema`, `toPayload`), `src/lib/renderer/` (field components, kind registry).
 - `projects/demo/`: JSON editor with live preview. Imports the library from source through the `ngx-fieldwright` path in `tsconfig.json`.
-- `e2e/`: Playwright end-to-end and axe accessibility tests.
+- `e2e/`: Playwright end-to-end, axe accessibility and INP tests.
+- `legacy/`: an illustrative reconstruction of the 2021 engine (Angular 12, NGXS) for the comparison; Node 16 and npm, outside the pnpm workspace (ADR 0007). Never label it as the original tool.
 - `docs/`: requirements, rules, contract, architecture, quality, ADRs. `docs/spec.pt-BR.md` is the original specification.
 - `openspec/`: specs and changes.
 

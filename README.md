@@ -272,24 +272,26 @@ pnpm exec playwright install chromium   # once, for end-to-end tests
 pnpm start                               # demo playground on http://localhost:4200
 ```
 
-| Command              | What it does                                                          |
-| -------------------- | --------------------------------------------------------------------- |
-| `pnpm start`         | Serves the demo, which imports the library from source                |
-| `pnpm test`          | Runs the Vitest unit and component tests for the library and the demo |
-| `pnpm test:watch`    | Runs the library tests in watch mode                                  |
-| `pnpm e2e`           | Runs the Playwright end-to-end, axe accessibility and INP tests       |
-| `pnpm lint`          | Runs ESLint, including the untrusted-input rules                      |
-| `pnpm format`        | Formats the code with Prettier                                        |
-| `pnpm build`         | Builds the library to `dist/ngx-fieldwright`, then the demo           |
-| `pnpm check`         | Format check, lint, tests and build, as in CI                         |
-| `pnpm openspec list` | Lists the OpenSpec changes in progress                                |
+| Command              | What it does                                                           |
+| -------------------- | ---------------------------------------------------------------------- |
+| `pnpm start`         | Serves the demo, which imports the library from source                 |
+| `pnpm test`          | Runs the Vitest unit and component tests for the library and the demo  |
+| `pnpm test:watch`    | Runs the library tests in watch mode                                   |
+| `pnpm e2e`           | Runs the Playwright end-to-end, axe accessibility and INP tests        |
+| `pnpm lint`          | Runs ESLint, including the untrusted-input rules                       |
+| `pnpm format`        | Formats the code with Prettier                                         |
+| `pnpm build`         | Builds the library to `dist/ngx-fieldwright`, then the demo            |
+| `pnpm check`         | Format check, lint, tests and build, as in CI                          |
+| `pnpm openspec list` | Lists the OpenSpec changes in progress                                 |
+| `pnpm legacy:build`  | Builds the 2021 reconstruction with Node 16, so `pnpm e2e` measures it |
 
 Repository layout:
 
 ```text
 projects/engine/   the ngx-fieldwright library: definition/, compiler/, renderer/
 projects/demo/     the demo playground: JSON editor and live preview
-e2e/               Playwright end-to-end and accessibility tests
+e2e/               Playwright end-to-end, accessibility and INP tests
+legacy/            an illustrative 2021 reconstruction, for the comparison (Node 16, npm)
 docs/              requirements, rules, contract, architecture, ADRs
 openspec/          living specs and the archive of every change
 ```
