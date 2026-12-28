@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { createForm, FwForm, type FormValue } from 'ngx-fieldwright';
+import { createForm, FwForm, type Payload } from 'ngx-fieldwright';
 
 import { EditorStore } from './editor/editor.store';
 import { EXAMPLES } from './examples';
@@ -34,7 +34,7 @@ function todayIso(): string {
 export class App {
   protected readonly store = inject(EditorStore);
   protected readonly examples = EXAMPLES;
-  protected readonly submitted = signal<FormValue | null>(null);
+  protected readonly submitted = signal<Payload | null>(null);
 
   private readonly environment = inject(EnvironmentInjector);
   private readonly today = signal(todayIso());

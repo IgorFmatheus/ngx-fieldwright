@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { submit, type FieldState, type FieldTree } from '@angular/forms/signals';
 
 import type { CompiledForm } from '../compiler/create-form';
+import { toPayload, type Payload } from '../compiler/to-payload';
 import type { FieldValue, FormValue } from '../compiler/values';
 import type { FieldDefinition } from '../definition/schema/field.schema';
 import { FwFieldList } from './field-list';
@@ -9,7 +10,8 @@ import { FwFieldList } from './field-list';
 /**
  * Draws a compiled form (RF-01). The application projects its own buttons; a submit marks every
  * field as touched, emits the value when the form is valid, and otherwise moves focus to the
- * first field with an error, in definition order. Hidden fields never block it.
+ * first field with an error, in definition order. Hidden fields never block it, and the
+ * emitted result never contains them (RF-09).
  */
 @Component({
   selector: 'fw-form',
@@ -24,14 +26,15 @@ import { FwFieldList } from './field-list';
 })
 export class FwForm {
   readonly form = input.required<CompiledForm>();
-  /** The form's value, emitted only after a valid submit. */
-  readonly submitted = output<FormValue>();
+  /** The form's clean result (`toPayload`), emitted only after a valid submit. */
+  readonly submitted = output<Payload>();
 
   protected async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
-    const { form, definition } = this.form();
+    const compiled = this.form();
+    const { form, definition } = compiled;
     const ok = await submit(form, async () => {
-      this.submitted.emit(form().value());
+      this.submitted.emit(toPayload(compiled));
     });
     if (!ok) firstError(definition.fields, form)?.focusBoundControl();
   }

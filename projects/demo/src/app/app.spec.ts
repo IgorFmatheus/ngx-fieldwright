@@ -51,13 +51,21 @@ describe('demo playground (5.2, 5.3)', () => {
 
   it('shows the submitted value', async () => {
     const { root, fixture, edit } = await render();
-    await edit((d) => (d['fields'] = [{ kind: 'text', name: 'nick', label: 'Nickname' }]));
+    await edit(
+      (d) =>
+        (d['fields'] = [
+          { kind: 'text', name: 'nick', label: 'Nickname' },
+          { kind: 'number', name: 'age', label: 'Age' },
+        ]),
+    );
     const box = root.querySelector('fw-form input') as HTMLInputElement;
-    box.value = 'Ana';
+    box.value = '  Ana  ';
     box.dispatchEvent(new Event('input'));
     root.querySelector('form')?.dispatchEvent(new Event('submit', { cancelable: true }));
     await fixture.whenStable();
+    // The clean result: trimmed text, null for an empty field.
     expect(root.querySelector('.submitted')?.textContent).toContain('"nick": "Ana"');
+    expect(root.querySelector('.submitted')?.textContent).toContain('"age": null');
   });
 
   it('every example parses, and loading one fills the editor', async () => {

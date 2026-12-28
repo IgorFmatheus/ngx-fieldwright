@@ -74,7 +74,7 @@ if (result.ok) {
 
 - **One component per kind:** text, number, select, checkbox and date. A group is a `<fieldset>` with its label as the legend. Hidden fields are not rendered; their values stay in the model.
 - **Label, hint and errors** come from the definition and the field state. Messages are shown as text, linked to the control with `aria-describedby`, once the field is touched or a submit was attempted.
-- **Submit** marks every field as touched. A valid form emits its value through `(submitted)`; an invalid one moves focus to the first field with an error, in definition order.
+- **Submit** marks every field as touched. A valid form emits its clean result, `toPayload(compiled)`, through `(submitted)`; an invalid one moves focus to the first field with an error, in definition order.
 - **Dates** are stored as `YYYY-MM-DD` and shown in the application's date locale (`MAT_DATE_LOCALE`, which defaults to `LOCALE_ID`).
 - **Applications** install `@angular/material` and include a Material theme.
 
