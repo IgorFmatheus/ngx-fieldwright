@@ -6,6 +6,9 @@ import { expect, test, type Page } from '@playwright/test';
  * case: 199 required and rule computations per key, and about 100 fields entering the page on
  * the first key and leaving it when the mode becomes "hide". An empty mode satisfies no condition,
  * so those fields start hidden.
+ *
+ * The `perf-2021` project runs the same test against the 2021 reconstruction in legacy/ (Angular
+ * 12, Reactive Forms, NGXS). It records the number and asserts no budget.
  */
 const INP_BUDGET_MS = 200;
 const FIELD_COUNT = 200;
@@ -56,32 +59,37 @@ const inp = async (page: Page): Promise<{ inp: number; interactions: number }> =
     return { inp: Math.max(0, ...durations), interactions: durations.length };
   });
 
-test(`INP stays within ${INP_BUDGET_MS} ms with ${FIELD_COUNT} fields`, async ({ page }) => {
+test(`INP stays within ${INP_BUDGET_MS} ms with ${FIELD_COUNT} fields`, async ({ page }, info) => {
+  const legacy = info.project.name === 'perf-2021';
   await page.goto('/');
   await page.getByLabel('Definition (JSON)').fill(JSON.stringify(definition));
-  const preview = page.locator('fw-form');
-  const last = preview.getByLabel(`Field ${FIELD_COUNT - 2}`, { exact: true });
+  // `<fw-form>` today, `<app-dynamic-form>` in the 2021 reconstruction. Fields are found by
+  // accessible name, which leaves out the required asterisk Material 12 puts in the label.
+  const preview = page.locator('form');
+  const field = (name: string) => preview.getByRole('textbox', { name, exact: true });
+  const last = field(`Field ${FIELD_COUNT - 2}`);
   await expect(last).toBeVisible();
   await page.evaluate(observeInteractions);
 
   // The worst case: each key changes the state of every other field.
-  await preview.getByLabel('Mode', { exact: true }).click();
+  await field('Mode').click();
   await page.keyboard.type('h', { delay: 50 });
-  await expect(preview.getByLabel('Field 1', { exact: true })).toBeVisible();
+  await expect(field('Field 1')).toBeVisible();
   await page.keyboard.type('ide', { delay: 50 });
-  await expect(preview.getByLabel('Field 1', { exact: true })).toBeHidden();
+  await expect(field('Field 1')).toBeHidden();
   await page.keyboard.press('Backspace');
-  await expect(preview.getByLabel('Field 1', { exact: true })).toBeVisible();
+  await expect(field('Field 1')).toBeVisible();
   // A field at the end of the form.
   await last.click();
   await page.keyboard.type('ab', { delay: 50 });
 
   const result = await inp(page);
-  test.info().annotations.push({
-    type: 'INP',
+  info.annotations.push({
+    type: legacy ? 'INP (2021 reconstruction)' : 'INP',
     description: `${Math.round(result.inp)} ms over ${result.interactions} interactions`,
   });
-  console.log(`INP: ${Math.round(result.inp)} ms over ${result.interactions} interactions`);
+  const name = legacy ? 'INP (2021 reconstruction)' : 'INP';
+  console.log(`${name}: ${Math.round(result.inp)} ms over ${result.interactions} interactions`);
   expect(result.interactions).toBeGreaterThan(5);
-  expect(result.inp).toBeLessThanOrEqual(INP_BUDGET_MS);
+  if (!legacy) expect(result.inp).toBeLessThanOrEqual(INP_BUDGET_MS);
 });

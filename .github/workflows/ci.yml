@@ -37,6 +37,17 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The 2021 reconstruction (ADR 0007) builds on Node 16 only.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: legacy/.nvmrc
+          cache: npm
+          cache-dependency-path: legacy/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: legacy
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
       - uses: actions/upload-artifact@v7
