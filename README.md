@@ -48,8 +48,6 @@ Two rules for applications:
 - **Your server must validate every submission again.** Client-side validation is for the user, not for trust.
 - **A hidden field is not access control.** Hiding a field changes what the user sees, not what a client can send.
 
-There is also a temporary caveat. Until `toPayload()` arrives (RF-09), `(submitted)` emits the raw model, and that model still contains the values of hidden fields.
-
 More in [Quality and security](docs/quality.md#security).
 
 ## Background
@@ -96,7 +94,7 @@ Parse the definition, compile it, and render it with `<fw-form>`. Your own butto
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { createForm, FwForm, parseDefinition, type FormValue } from 'ngx-fieldwright';
+import { createForm, FwForm, parseDefinition, type Payload } from 'ngx-fieldwright';
 
 import definitionJson from './customer-signup.json';
 
@@ -124,7 +122,7 @@ export class Signup {
     return createForm(result.definition, { today: this.today, locale: 'en-US' });
   })();
 
-  protected save(value: FormValue): void {
+  protected save(value: Payload): void {
     // Only called when the form is valid. Send it to the server, which validates it again.
   }
 }
@@ -134,7 +132,7 @@ What `<fw-form>` does for you:
 
 - **Fields:** each one shows its label, its hint, a required marker while it is required, and every error message. Messages are linked to the control with `aria-describedby`.
 - **When errors appear:** after the user leaves a field, or after a submit attempt.
-- **On submit:** a valid form emits `(submitted)` with its value. An invalid one emits nothing and moves focus to the first field with an error.
+- **On submit:** a valid form emits `(submitted)` with its clean result (`toPayload()`): visible, declared fields only, text trimmed, `null` for empty values. An invalid one emits nothing and moves focus to the first field with an error.
 - **Hidden fields:** they are not rendered, but they keep their values in the model.
 - **Dates:** they are stored as `YYYY-MM-DD` and shown in the application's date locale (`MAT_DATE_LOCALE`).
 
@@ -153,7 +151,7 @@ createForm(definition, { today, validators });
 
 ### Without the renderer
 
-`createForm` returns `{ definition, model, form }`. `form` is a plain Signal Forms `FieldTree`, so you can draw the fields yourself. You can also compose the compiled schema with your own logic through `buildModel` and `buildSchema`.
+`createForm` returns `{ definition, model, form }`, and `toPayload(compiled)` gives the clean result at any time. `form` is a plain Signal Forms `FieldTree`, so you can draw the fields yourself. You can also compose the compiled schema with your own logic through `buildModel` and `buildSchema`.
 
 ## The definition
 
@@ -220,14 +218,14 @@ More in [Architecture](docs/architecture.md).
 
 The project is delivered in stages. Stage 3, the first public demo, is the target for the portfolio. Details are in [Roadmap](docs/roadmap.md) and [Requirements](docs/requirements.md).
 
-| Stage | Scope                                                                                    | Status           |
-| ----- | ---------------------------------------------------------------------------------------- | ---------------- |
-| 1     | **Foundation:** Angular 22 workspace, CI, lint, OpenSpec, `CLAUDE.md`, first ADRs        | ✅ Done          |
-| 2     | **Core:** contract, validation and compilation (RF-02 to RF-05, RF-09)                   | 🟡 RF-09 pending |
-| 3     | **First public demo:** five field kinds, groups, JSON editor with preview, accessibility | ✅ Done          |
-| 4     | **Comparison:** the 2022 vs 2026 document, with sources and illustrative excerpts        | ⏳ Next          |
-| 5     | **Advanced features:** RF-06 to RF-08, RF-10, RF-11                                      | ⏳ Planned       |
-| 6     | **Publication:** npm package, documentation, an article about the reimplementation       | ⏳ Planned       |
+| Stage | Scope                                                                                    | Status     |
+| ----- | ---------------------------------------------------------------------------------------- | ---------- |
+| 1     | **Foundation:** Angular 22 workspace, CI, lint, OpenSpec, `CLAUDE.md`, first ADRs        | ✅ Done    |
+| 2     | **Core:** contract, validation and compilation (RF-02 to RF-05, RF-09)                   | ✅ Done    |
+| 3     | **First public demo:** five field kinds, groups, JSON editor with preview, accessibility | ✅ Done    |
+| 4     | **Comparison:** the 2022 vs 2026 document, with sources and illustrative excerpts        | ⏳ Next    |
+| 5     | **Advanced features:** RF-06 to RF-08, RF-10, RF-11                                      | ⏳ Planned |
+| 6     | **Publication:** npm package, documentation, an article about the reimplementation       | ⏳ Planned |
 
 | Requirement | What it delivers                                                   | Status |
 | ----------- | ------------------------------------------------------------------ | ------ |
@@ -239,11 +237,11 @@ The project is delivered in stages. Stage 3, the first public demo, is the targe
 | RF-06       | Remote options from registered sources                             | ⏳     |
 | RF-07       | New field kinds through the public API                             | ⏳     |
 | RF-08       | Autosaved drafts                                                   | ⏳     |
-| RF-09       | A clean result: `toPayload()` without hidden or unknown fields     | ⏳     |
+| RF-09       | A clean result: `toPayload()` without hidden or unknown fields     | ✅     |
 | RF-10       | Reuse another group's data through a switch                        | ⏳     |
 | RF-11       | Explain each rule in the editor preview                            | ⏳     |
 
-The next step is RF-09. Once `toPayload()` is in place, the core is complete and the submitted value no longer contains hidden fields.
+The core is complete. Next comes stage 4, the 2022 vs 2026 comparison, and then the advanced features of stage 5.
 
 ## Documentation
 

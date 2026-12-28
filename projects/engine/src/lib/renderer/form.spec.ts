@@ -189,7 +189,7 @@ describe('submission (4.1, 4.2)', () => {
     await form.type('B', 'x');
     await form.type('D', '1');
     await form.submit();
-    expect(form.emitted).toEqual([{ a: '', b: 'x', c: '', d: 1 }]);
+    expect(form.emitted).toEqual([{ a: null, b: 'x', c: null, d: 1 }]);
   });
 
   it('a hidden invalid field does not block it', async () => {
@@ -226,5 +226,36 @@ describe('submission (4.1, 4.2)', () => {
     await form.type('Start', '1/15/2026');
     await form.submit();
     expect(document.activeElement).toBe(form.control('Inner'));
+  });
+
+  it('emits the clean result: trimmed, null when empty, no hidden values', async () => {
+    const form = await render(
+      definition(
+        {
+          kind: 'select',
+          name: 'personType',
+          label: 'Customer type',
+          options: [
+            { value: 'person', label: 'Individual' },
+            { value: 'company', label: 'Company' },
+          ],
+        },
+        {
+          kind: 'text',
+          name: 'companyName',
+          label: 'Company name',
+          visibleWhen: { field: 'personType', op: 'equals', value: 'company' },
+        },
+        { kind: 'text', name: 'nick', label: 'Nick' },
+        { kind: 'date', name: 'start', label: 'Start' },
+      ),
+    );
+    await form.set('personType', 'company');
+    await form.type('Company name', 'ACME');
+    await form.set('personType', 'person');
+    await form.type('Nick', '  Ana  ');
+    await form.submit();
+    expect(form.emitted).toEqual([{ personType: 'person', nick: 'Ana', start: null }]);
+    expect(form.compiled.model()['companyName']).toBe('ACME');
   });
 });

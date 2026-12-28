@@ -12,3 +12,4 @@ export {
 export { createForm, type CompiledForm, type CreateFormOptions } from './create-form';
 export { DEFAULT_MESSAGES, FORMAT_NAMES } from './messages';
 export type { FieldValue, FormValue } from './values';
+export { toPayload, type Payload } from './to-payload';

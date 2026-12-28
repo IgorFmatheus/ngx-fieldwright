@@ -23,6 +23,7 @@ export function definitionOf(input: unknown, validators?: readonly string[]): Fo
 
 /** A compiled form for tests, with helpers to set values and read messages by dotted path. */
 export interface TestForm {
+  readonly definition: FormDefinition;
   readonly model: WritableSignal<FormValue>;
   readonly form: FieldTree<FormValue>;
   readonly today: WritableSignal<string>;

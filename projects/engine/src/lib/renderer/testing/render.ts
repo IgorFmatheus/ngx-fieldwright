@@ -5,7 +5,8 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { createForm, type CompiledForm } from '../../compiler/create-form';
 import type { FieldTree } from '@angular/forms/signals';
 
-import type { FieldValue, FormValue } from '../../compiler/values';
+import type { Payload } from '../../compiler/to-payload';
+import type { FieldValue } from '../../compiler/values';
 import { definitionOf, TODAY } from '../../compiler/testing/compile';
 import { FwForm } from '../form';
 
@@ -19,14 +20,14 @@ import { FwForm } from '../form';
 })
 class Host {
   readonly compiled = input.required<CompiledForm>();
-  readonly submitted = output<FormValue>();
+  readonly submitted = output<Payload>();
 }
 
 export interface RenderedForm {
   readonly fixture: ComponentFixture<Host>;
   readonly compiled: CompiledForm;
   readonly root: HTMLElement;
-  readonly emitted: FormValue[];
+  readonly emitted: Payload[];
   /** The control whose accessible label text is `label`. */
   control<E extends HTMLElement = HTMLInputElement>(label: string): E;
   /** Sets a value by dotted path, as the application would, and lets the view update. */
@@ -50,7 +51,7 @@ export async function render(input: unknown): Promise<RenderedForm> {
   });
   const fixture = TestBed.createComponent(Host);
   fixture.componentRef.setInput('compiled', compiled);
-  const emitted: FormValue[] = [];
+  const emitted: Payload[] = [];
   fixture.componentInstance.submitted.subscribe((value) => emitted.push(value));
   const root = fixture.nativeElement as HTMLElement;
   const stable = async () => {

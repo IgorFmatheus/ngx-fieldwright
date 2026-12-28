@@ -101,7 +101,16 @@ Each issue has a stable `code`, the `path` as keys and indexes, the same path as
 
 ## The result: `toPayload()`
 
-In Signal Forms, `hidden()` skips the field's validation but does not clear its value. Data typed in and then hidden would be submitted, so the engine provides `toPayload()`, which returns a clean result with no hidden and no unknown fields (RF-09).
+In Signal Forms, `hidden()` skips the field's validation but does not clear its value. Data typed in and then hidden would be submitted, so the engine provides `toPayload(compiled)`, which returns a clean result (RF-09). `<fw-form>` emits it through `(submitted)`.
+
+- **Only visible, declared fields.** Hidden fields and hidden groups are left out, whatever their value, and so are model keys the definition does not declare. A visible group whose fields are all hidden is `{}`.
+- **Every visible value field appears.** An empty value is `null` for every kind: empty or whitespace-only text, an empty number, no selection, an empty or invalid date.
+- **Text is trimmed**, a select value that is not one of its options is `null`, a checkbox is `true` or `false`, and a date is `YYYY-MM-DD`.
+- **The model is not changed**: `compiled.model()` still holds what the user typed.
+
+```json
+{ "personType": "person", "nickname": "Ana", "age": null, "start": "2026-01-15", "terms": true }
+```
 
 ## Limits
 

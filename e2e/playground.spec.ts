@@ -81,7 +81,7 @@ test('Enter in a text box submits a valid form', async ({ page }) => {
     }),
   );
   const box = page.locator('fw-form').getByLabel('Nickname');
-  await box.fill('Ana');
+  await box.fill('  Ana  ');
   await box.press('Enter');
   await expect(page.locator('.submitted')).toContainText('"nick": "Ana"');
 });
