@@ -223,8 +223,8 @@ The project is delivered in stages. Stage 3, the first public demo, is the targe
 | 1     | **Foundation:** Angular 22 workspace, CI, lint, OpenSpec, `CLAUDE.md`, first ADRs        | ✅ Done    |
 | 2     | **Core:** contract, validation and compilation (RF-02 to RF-05, RF-09)                   | ✅ Done    |
 | 3     | **First public demo:** five field kinds, groups, JSON editor with preview, accessibility | ✅ Done    |
-| 4     | **Comparison:** the 2022 vs 2026 document, with sources and illustrative excerpts        | ⏳ Next    |
-| 5     | **Advanced features:** RF-06 to RF-08, RF-10, RF-11                                      | ⏳ Planned |
+| 4     | **Comparison:** the 2022 vs 2026 document, with sources and illustrative excerpts        | ✅ Done    |
+| 5     | **Advanced features:** RF-06 to RF-08, RF-10, RF-11                                      | ⏳ Next    |
 | 6     | **Publication:** npm package, documentation, an article about the reimplementation       | ⏳ Planned |
 
 | Requirement | What it delivers                                                   | Status |
@@ -241,7 +241,7 @@ The project is delivered in stages. Stage 3, the first public demo, is the targe
 | RF-10       | Reuse another group's data through a switch                        | ⏳     |
 | RF-11       | Explain each rule in the editor preview                            | ⏳     |
 
-The core is complete. Next comes stage 4, the 2022 vs 2026 comparison, and then the advanced features of stage 5.
+The core and the [2022 vs 2026 comparison](docs/2022-vs-2026.md) are complete. Next come the advanced features of stage 5, starting with RF-06, remote options.
 
 ## Documentation
 
@@ -277,7 +277,7 @@ pnpm start                               # demo playground on http://localhost:4
 | `pnpm start`         | Serves the demo, which imports the library from source                |
 | `pnpm test`          | Runs the Vitest unit and component tests for the library and the demo |
 | `pnpm test:watch`    | Runs the library tests in watch mode                                  |
-| `pnpm e2e`           | Runs the Playwright end-to-end and axe accessibility tests            |
+| `pnpm e2e`           | Runs the Playwright end-to-end, axe accessibility and INP tests       |
 | `pnpm lint`          | Runs ESLint, including the untrusted-input rules                      |
 | `pnpm format`        | Formats the code with Prettier                                        |
 | `pnpm build`         | Builds the library to `dist/ngx-fieldwright`, then the demo           |

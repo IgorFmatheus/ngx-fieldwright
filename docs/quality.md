@@ -4,13 +4,13 @@
 
 CI blocks the merge when any of these goals fails.
 
-| Area                 | Goal                                                                      | How it is checked                                     |
-| -------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Accessibility        | WCAG 2.2 AA; errors linked to their field; focus moves to the first error | axe in Playwright, plus a manual screen-reader script |
-| Input responsiveness | INP of at most 200 ms with 200 fields                                     | Measured in Playwright against a production build     |
-| Size                 | A budget set after the first measurement, never exceeded without an ADR   | Bundle budget in the build                            |
-| Types                | Strict mode, no `any` in the public API                                   | TypeScript and ESLint                                 |
-| Core tests           | Every contract rule has an accepted and a rejected case                   | Vitest                                                |
+| Area                 | Goal                                                                      | How it is checked                                                                         |
+| -------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Accessibility        | WCAG 2.2 AA; errors linked to their field; focus moves to the first error | axe in Playwright, plus a manual screen-reader script                                     |
+| Input responsiveness | INP of at most 200 ms with 200 fields                                     | Measured in Playwright against a production build ([`perf.spec.ts`](../e2e/perf.spec.ts)) |
+| Size                 | A budget set after the first measurement, never exceeded without an ADR   | Bundle budget in the build                                                                |
+| Types                | Strict mode, no `any` in the public API                                   | TypeScript and ESLint                                                                     |
+| Core tests           | Every contract rule has an accepted and a rejected case                   | Vitest                                                                                    |
 
 ## Security
 
