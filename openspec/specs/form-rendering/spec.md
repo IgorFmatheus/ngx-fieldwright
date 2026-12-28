@@ -102,7 +102,7 @@ A hidden field or group SHALL NOT be rendered. Showing it again SHALL render it 
 
 ### Requirement: Submission
 
-The form component SHALL render the application's projected content (its buttons) inside the form. On submit it SHALL mark every field as touched. When the form is valid it SHALL emit the model's value; otherwise it SHALL emit nothing and move focus to the first field with an error, in definition order. Hidden fields SHALL NOT block submission.
+The form component SHALL render the application's projected content (its buttons) inside the form. On submit it SHALL mark every field as touched. When the form is valid it SHALL emit the form's clean result, with no hidden or unknown fields; otherwise it SHALL emit nothing and move focus to the first field with an error, in definition order. Hidden fields SHALL NOT block submission.
 
 #### Scenario: Valid submission
 
@@ -118,6 +118,11 @@ The form component SHALL render the application's projected content (its buttons
 
 - **WHEN** the user presses Enter in a text box of a valid form
 - **THEN** the form emits its value
+
+#### Scenario: Hidden values are not submitted
+
+- **WHEN** `companyName` holds "ACME", is hidden, and the user submits a valid form
+- **THEN** the emitted value has no `companyName` key
 
 ### Requirement: Keyboard and accessibility
 
