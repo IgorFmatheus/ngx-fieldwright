@@ -25,7 +25,7 @@ RF-02 already rejects cycles between visibility and required states, so reading 
 
 **Non-Goals:**
 
-- Clearing hidden values (`toPayload()`, RF-10).
+- Clearing hidden values (`toPayload()`, RF-09).
 - A custom required error kind. Angular's `required` is used, as decided in review.
 
 ## Decisions

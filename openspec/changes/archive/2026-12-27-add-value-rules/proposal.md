@@ -2,7 +2,7 @@
 
 ## Why
 
-RF-02 guarantees that a definition is valid, but nothing in the engine yet turns it into a working form. **RF-03** requires the value rules of the catalogue to be applied, each one reporting either its custom message or a default one, so the person filling in the form knows exactly what to fix. It is the first step of the compiler. Required and visibility rules (RF-04), cross-field rules (RF-05) and `toPayload()` (RF-10) all build on the model and schema this change introduces.
+RF-02 guarantees that a definition is valid, but nothing in the engine yet turns it into a working form. **RF-03** requires the value rules of the catalogue to be applied, each one reporting either its custom message or a default one, so the person filling in the form knows exactly what to fix. It is the first step of the compiler. Required and visibility rules (RF-04), cross-field rules (RF-05) and `toPayload()` (RF-09) all build on the model and schema this change introduces.
 
 ## What Changes
 
@@ -38,7 +38,7 @@ RF-02 guarantees that a definition is valid, but nothing in the engine yet turns
   - Conditions with `is` inside a `when` are evaluated against a stand-in, written now and replaced in RF-04: every field counts as visible, and a field counts as required when its `required` is `true`.
   - "A hidden field never satisfies a condition" also arrives with RF-04.
 - **`valueFrom`**, cross-field comparison: RF-05. The compiler skips such rules until then, and a test records it.
-- **`toPayload()`**: RF-10.
+- **`toPayload()`**: RF-09.
 - **Localised (non-English) default messages.** Only the date format follows the locale.
 
 ## Capabilities

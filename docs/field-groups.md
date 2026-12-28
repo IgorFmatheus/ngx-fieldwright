@@ -1,8 +1,6 @@
 # Field groups
 
-The original tool could reuse another group's data, and the new version keeps it (RF-11).
-
-Looking up CPF, CEP or CNPJ to fill related fields was planned as RF-06 and has been discontinued; see [Requirements](requirements.md#discontinued). The CPF, CNPJ and CEP **formats** are still checked as value rules ([Validation rules](validation-rules.md#formats)).
+The original tool could reuse another group's data, and the new version keeps it (RF-10).
 
 ## Reusing another group's data
 
