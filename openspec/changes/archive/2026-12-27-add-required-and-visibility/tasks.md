@@ -34,4 +34,4 @@
 ## Workflow follow-up
 
 - Archive after review; it creates the `field-states` spec and updates two `value-rules` requirements.
-- RF-10 (`toPayload()`) removes hidden values from the result.
+- RF-09 (`toPayload()`) removes hidden values from the result.

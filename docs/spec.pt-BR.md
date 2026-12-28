@@ -109,7 +109,7 @@ export const buildSchema =
 
 ## Requisitos funcionais
 
-A versão 1 tem doze requisitos. Cada um vira uma mudança no OpenSpec e pelo menos um teste automatizado.
+A versão 1 tem onze requisitos. Cada um vira uma mudança no OpenSpec e pelo menos um teste automatizado.
 
 | Nº    | O motor deve                                                                     | Pronto quando                                                                                                              |
 | ----- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -118,13 +118,12 @@ A versão 1 tem doze requisitos. Cada um vira uma mudança no OpenSpec e pelo me
 | RF-03 | Aplicar regras de valor e mostrar a mensagem personalizada ou a padrão           | Todos os operadores têm caso aceito e recusado; a mensagem aparece no componente do campo, após sair dele ou tentar enviar |
 | RF-04 | Aplicar regras de obrigatoriedade, visibilidade e compostas                      | Os casos da seção Regras de validação passam, e um campo oculto não bloqueia o envio                                       |
 | RF-05 | Validar entre campos                                                             | “Data final antes da inicial” gera erro no campo final                                                                     |
-| RF-06 | Consultar CPF, CEP e CNPJ e preencher os campos relacionados                     | Só a resposta mais recente conta; não encontrado e serviço fora do ar têm comportamentos diferentes                        |
-| RF-07 | Carregar opções remotas a partir de fontes registradas                           | Mostra carregando, vazio e erro, com opção de tentar de novo                                                               |
-| RF-08 | Aceitar tipos de campo novos sem alterar o motor                                 | A demo registra um campo de avaliação por estrelas pela API pública                                                        |
-| RF-09 | Salvar rascunho automático                                                       | Ao recarregar a página, o rascunho volta; se a definição mudou, ele é descartado com aviso                                 |
-| RF-10 | Entregar um resultado limpo                                                      | `toPayload()` não contém campos ocultos nem desconhecidos                                                                  |
-| RF-11 | Reaproveitar os dados de outro grupo com um switch                               | Ligado, trava e acompanha a origem; desligado, devolve o que a pessoa tinha digitado                                       |
-| RF-12 | Explicar as regras a quem configura, na prévia do editor                         | Ao selecionar um campo, cada condição aparece como atendida ou não, com o valor atual                                      |
+| RF-06 | Carregar opções remotas a partir de fontes registradas                           | Mostra carregando, vazio e erro, com opção de tentar de novo                                                               |
+| RF-07 | Aceitar tipos de campo novos sem alterar o motor                                 | A demo registra um campo de avaliação por estrelas pela API pública                                                        |
+| RF-08 | Salvar rascunho automático                                                       | Ao recarregar a página, o rascunho volta; se a definição mudou, ele é descartado com aviso                                 |
+| RF-09 | Entregar um resultado limpo                                                      | `toPayload()` não contém campos ocultos nem desconhecidos                                                                  |
+| RF-10 | Reaproveitar os dados de outro grupo com um switch                               | Ligado, trava e acompanha a origem; desligado, devolve o que a pessoa tinha digitado                                       |
+| RF-11 | Explicar as regras a quem configura, na prévia do editor                         | Ao selecionar um campo, cada condição aparece como atendida ou não, com o valor atual                                      |
 
 ## Regras de validação
 
@@ -282,9 +281,9 @@ Quem faz 18 anos hoje já passa. A data de hoje vem da aplicação, para que os 
 
 Condições e regras de valor usam os mesmos operadores. A diferença é o efeito: a condição liga algo, a regra de valor acusa um erro.
 
-## Grupos reaproveitados e consultas
+## Grupos reaproveitados
 
-A ferramenta original já tinha estes dois recursos, e a versão nova os mantém: aproveitar os dados de outro grupo e consultar informações por CPF, CEP ou CNPJ.
+A ferramenta original já permitia aproveitar os dados de outro grupo, e a versão nova mantém esse recurso.
 
 ### Usar os dados de outro grupo
 
@@ -318,39 +317,6 @@ Contratante e titular de um contrato têm quase os mesmos campos. Um switch no t
 - **Desligado:** os campos destravam e voltam ao que a pessoa tinha digitado antes.
 - **Resultado:** `toPayload()` entrega os dados completos nos dois grupos.
 - **Referências:** dentro do grupo, a regra usa o nome do campo; fora dele, usa o caminho, como `contractor.cpf`.
-
-### Consultar por CPF, CEP ou CNPJ
-
-Ao completar um destes campos, o motor confere o formato, consulta a fonte e preenche os campos relacionados.
-
-| Campo | Conferido antes de consultar            | Preenche         |
-| ----- | --------------------------------------- | ---------------- |
-| CPF   | Dígitos verificadores                   | Dados da pessoa  |
-| CEP   | Oito números                            | Endereço         |
-| CNPJ  | Dígitos verificadores, aceitando letras | Dados da empresa |
-
-```json
-{
-  "kind": "text",
-  "name": "cep",
-  "label": "CEP",
-  "lookup": {
-    "source": "cep",
-    "fill": { "street": "logradouro", "city": "localidade" },
-    "notFoundMessage": "CEP não encontrado. Confira os números.",
-    "onUnavailable": "allowManual"
-  }
-}
-```
-
-- **Quando consulta:** só com o formato válido. Se o valor mudar no meio, a consulta anterior é cancelada.
-- **Enquanto consulta:** o próprio campo mostra o carregamento, e o envio espera a resposta.
-- **Não encontrado:** a mensagem aparece no componente do campo.
-- **Serviço fora do ar:** `block` impede o envio e oferece nova tentativa; `allowManual` libera o preenchimento à mão e marca o dado como não verificado no resultado.
-- **Grupo travado:** não consulta de novo, porque os dados já vêm do grupo de origem.
-- **Privacidade:** o app fornece a fonte, e o servidor controla quem pode consultar CPF e com que frequência. A resposta não vai para o rascunho nem para logs, e a demo usa só dados fictícios.
-
-O CNPJ mudou desde a ferramenta original: [novos registros podem ter letras desde 31 de julho de 2026](https://agenciabrasil.ebc.com.br/economia/noticia/2026-07/cnpj-alfanumerico-comeca-ser-emitido-nesta-sexta). Uma validação que só aceita números recusaria empresas novas.
 
 ## Contrato da definição
 
@@ -502,10 +468,10 @@ Regras para o comparativo ser honesto:
 A etapa 3 já pode ir para o portfólio. As seguintes aumentam o valor sem bloquear a publicação.
 
 1. **Base:** workspace Angular 22, CI, lint, OpenSpec, `CLAUDE.md` e as três primeiras ADRs.
-2. **Núcleo:** contrato, validação e compilação (RF-02 a RF-05 e RF-10), com testes e sem interface.
+2. **Núcleo:** contrato, validação e compilação (RF-02 a RF-05 e RF-09), com testes e sem interface.
 3. **Primeira demo pública:** os cinco tipos de campo, grupos, editor de JSON com prévia e acessibilidade (RF-01).
 4. **Comparação:** documento “2022 vs 2026”, com fontes, trechos ilustrativos e relatos da ferramenta original.
-5. **Recursos avançados:** consultas, fontes remotas, campos próprios, rascunho, dados de outro grupo e explicação das regras (RF-06 a RF-09, RF-11 e RF-12).
+5. **Recursos avançados:** fontes remotas, campos próprios, rascunho, dados de outro grupo e explicação das regras (RF-06 a RF-08, RF-10 e RF-11).
 6. **Publicação:** pacote no npm, documentação em inglês e um artigo sobre a reimplementação.
 
 ## Decisões e riscos

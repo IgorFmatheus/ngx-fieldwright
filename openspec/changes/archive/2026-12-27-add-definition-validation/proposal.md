@@ -27,8 +27,8 @@ The JSON definition is untrusted input (it may come from an admin panel or a thi
 
 ### Out of scope
 
-- **Lookups** (`lookup`, RF-06), **remote option sources** (RF-07), **custom field kinds** (RF-08), and **templates and `copyFrom`** (RF-11). Their properties stay unknown, and therefore rejected, until their own change extends the schema.
-- **Evaluating** rules and conditions, compiling to Signal Forms, and `toPayload()`: RF-03 to RF-05 and RF-10.
+- **Remote option sources** (RF-06), **custom field kinds** (RF-07), and **templates and `copyFrom`** (RF-10). Their properties stay unknown, and therefore rejected, until their own change extends the schema.
+- **Evaluating** rules and conditions, compiling to Signal Forms, and `toPayload()`: RF-03 to RF-05 and RF-09.
 - **Showing** the issues in the UI, and the demo's "nothing renders" screen: RF-01 and the editor in delivery stage 3. This change guarantees the core never returns a definition for invalid input.
 - **Migrations** between schema versions: only version 1 exists.
 - **Default values** for fields (`buildModel`), which belong to the compiler.

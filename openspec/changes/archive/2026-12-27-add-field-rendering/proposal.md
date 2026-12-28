@@ -30,11 +30,11 @@ The core (RF-02 to RF-05) validates and compiles a definition, but nothing is dr
 
 ### Out of scope
 
-- **New field kinds** and a public kind registry: RF-08. The renderer picks components through an internal map that RF-08 opens up.
-- **`toPayload()`**: RF-10. `(submitted)` emits the raw model for now; hidden values included.
+- **New field kinds** and a public kind registry: RF-07. The renderer picks components through an internal map that RF-07 opens up.
+- **`toPayload()`**: RF-09. `(submitted)` emits the raw model for now; hidden values included.
 - **Undo, redo and history** in the editor, a syntax-highlighting editor, and saving definitions.
-- **`sensitive` fields** render as ordinary fields; what they change (drafts, logs) is RF-09.
-- **Remote options, lookups, rule explanations:** RF-06, RF-07, RF-12.
+- **`sensitive` fields** render as ordinary fields; what they change (drafts, logs) is RF-08.
+- **Remote options, rule explanations:** RF-06, RF-11.
 
 ## Capabilities
 

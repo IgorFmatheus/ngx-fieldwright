@@ -15,13 +15,13 @@ Signal Forms (Angular 22.3, `@angular/forms/signals`, ADR 0001) builds a form wi
 **Goals:**
 
 - Build the model and the schema from any valid definition, with per-field errors carrying the final message.
-- Keep the operator semantics in pure functions, shared later by conditions (RF-04) and the editor's rule explanations (RF-12).
+- Keep the operator semantics in pure functions, shared later by conditions (RF-04) and the editor's rule explanations (RF-11).
 - Make the output deterministic, through an injected today and locale.
 
 **Non-Goals:**
 
 - Typed models per definition. The model type is `FormValue`, a recursive record, and casts stay inside the compiler (see the roadmap risk).
-- Async validators. Named validators are synchronous in this change; lookups (RF-06) bring the async path.
+- Async validators. Named validators are synchronous.
 
 ## Decisions
 
@@ -70,7 +70,7 @@ interface RuleError extends ValidationError {
 ```
 
 - **One `kind` for every value rule,** with the identity in `rule`. The renderer shows `message` and needs nothing else.
-- **RF-12 can trace an error back to its rule** through `rule.index`.
+- **RF-11 can trace an error back to its rule** through `rule.index`.
 - **RF-04 adds `fw.required`** as a separate kind.
 - **`isRuleError(error)`** is exported as a type guard, so an application can pick the engine's errors out of `errors()` without a cast.
 
@@ -134,7 +134,7 @@ Each format is a small function in `compiler/rules/formats.ts`. The regular expr
 
 ### 8. Messages
 
-`compiler/messages.ts` holds the default English catalogue. It is exported read-only, for the docs and for RF-12. A rule's own `message` always replaces the default.
+`compiler/messages.ts` holds the default English catalogue. It is exported read-only, for the docs and for RF-11. A rule's own `message` always replaces the default.
 
 #### Default messages
 

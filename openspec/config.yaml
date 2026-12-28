@@ -7,7 +7,7 @@ context: |
 
   Project: ngx-fieldwright, an Angular 22 library that turns a JSON definition
   into an accessible, validated and typed form, built on Signal Forms.
-  Source of truth for scope and behaviour: docs/requirements.md (RF-01..RF-12),
+  Source of truth for scope and behaviour: docs/requirements.md (RF-01..RF-11),
   docs/validation-rules.md, docs/definition-contract.md, docs/architecture.md,
   docs/quality.md and the ADRs in docs/adr/.
 

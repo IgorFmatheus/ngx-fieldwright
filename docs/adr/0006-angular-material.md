@@ -23,4 +23,4 @@ Material 22 binds to Signal Forms directly: its input, select, checkbox and date
 - Applications using the library must install Material and include a Material theme.
 - Material's look is the library's look. Theming follows Material's tokens, not our own.
 - Material's date adapter works with `Date`; the date field converts to and from `YYYY-MM-DD`, covered by tests.
-- RF-08 custom kinds should follow Material's form-field control contract to sit well next to the built-in ones.
+- RF-07 custom kinds should follow Material's form-field control contract to sit well next to the built-in ones.

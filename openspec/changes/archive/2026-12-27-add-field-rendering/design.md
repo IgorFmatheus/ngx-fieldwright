@@ -20,7 +20,7 @@
 
 **Non-Goals:**
 
-- A public kind registry (RF-08).
+- A public kind registry (RF-07).
 - Our own theme.
 - Editor history.
 
@@ -35,7 +35,7 @@
   - renders a `<form novalidate>` with the fields and an `<ng-content>` for the buttons.
 - **`FwFieldList`:** iterates a list of field definitions with the matching field trees.
   - It skips hidden ones with `@if (!state.hidden())`.
-  - It dispatches on `kind` through an internal map from kind to component, so RF-08 only needs to make the map public.
+  - It dispatches on `kind` through an internal map from kind to component, so RF-07 only needs to make the map public.
 - **One component per kind:** `FwTextField`, `FwNumberField`, `FwDateField`, `FwSelectField`, `FwCheckboxField`, `FwGroup`. Each receives `field` (the definition) and `tree` (its `FieldTree`).
 
 Each list reads its children by name from its parent's field tree (`tree[field.name]`), so no dotted-path lookup is needed in the renderer.
@@ -92,6 +92,6 @@ Enter in a text box submits through the native form.
 ## Risks / Trade-offs
 
 - **[Date control wiring]** → Material leaves `aria-invalid` off an empty required box; the error is still shown and linked. Covered by tests.
-- **[`type="number"` and decimal commas]** → Browser parsing follows the browser's locale. This is acceptable for the demo; a localized number control can come with RF-08.
+- **[`type="number"` and decimal commas]** → Browser parsing follows the browser's locale. This is acceptable for the demo; a localized number control can come with RF-07.
 - **[Material in a library]** → Recorded in ADR 0006; the cost falls on applications that do not use Material.
 - **[axe and Material]** → Material targets AA. Any violation is fixed in our templates, or documented with the upstream issue.

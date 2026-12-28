@@ -101,7 +101,7 @@ Each issue has a stable `code`, the `path` as keys and indexes, the same path as
 
 ## The result: `toPayload()`
 
-In Signal Forms, `hidden()` skips the field's validation but does not clear its value. Data typed in and then hidden would be submitted, so the engine provides `toPayload()`, which returns a clean result with no hidden and no unknown fields (RF-10).
+In Signal Forms, `hidden()` skips the field's validation but does not clear its value. Data typed in and then hidden would be submitted, so the engine provides `toPayload()`, which returns a clean result with no hidden and no unknown fields (RF-09).
 
 ## Limits
 

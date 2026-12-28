@@ -138,4 +138,4 @@ interface ParseDefinitionOptions {
 
 ## Open Questions
 
-- Should a plain name that matches fields in _two_ enclosing scopes produce a warning? It needs a "warning" severity, which RF-12 (rule explanations in the editor) may introduce. This does not change the current specs.
+- Should a plain name that matches fields in _two_ enclosing scopes produce a warning? It needs a "warning" severity, which RF-11 (rule explanations in the editor) may introduce. This does not change the current specs.

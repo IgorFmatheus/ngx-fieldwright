@@ -68,7 +68,7 @@ A definition SHALL declare `schemaVersion`. The engine SHALL accept version `1` 
 
 ### Requirement: Unknown properties are rejected
 
-Every object in the definition SHALL accept only the properties the contract declares. Any other property MUST be rejected with an issue at that property, including properties that belong to features not yet supported (`lookup`, `templates`, `copyFrom`, `source`).
+Every object in the definition SHALL accept only the properties the contract declares. Any other property MUST be rejected with an issue at that property, including properties that belong to features not yet supported (`templates`, `copyFrom`, `source`).
 
 #### Scenario: Unknown property on a field
 

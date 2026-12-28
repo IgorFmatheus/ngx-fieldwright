@@ -18,7 +18,7 @@ RF-03 checks values, but a form also has to know which fields are shown and whic
 - **Visibility:**
   - `visibleWhen` shows a field, or a whole group with its fields, only while its condition holds;
   - built on Signal Forms' `hidden()`. A hidden field keeps its value, as Signal Forms does, and is never validated;
-  - removing hidden values from the result is `toPayload()`, RF-10.
+  - removing hidden values from the result is `toPayload()`, RF-09.
 - **Visibility wins:**
   - a hidden field is never required and reports no error;
   - a form whose only invalid fields are hidden is valid and can be submitted.
@@ -30,7 +30,7 @@ RF-03 checks values, but a form also has to know which fields are shown and whic
 
 ### Out of scope
 
-- **`toPayload()`**, the result with hidden fields removed: RF-10.
+- **`toPayload()`**, the result with hidden fields removed: RF-09.
 - **Cross-field rules (`valueFrom`)**: RF-05.
 - **Showing** the required marker, the message and the focus on submit: RF-01, which reads the states this change exposes.
 - **Disabled and read-only fields:** not in the version 1 contract.

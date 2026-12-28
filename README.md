@@ -48,7 +48,7 @@ Two rules for applications:
 - **Your server must validate every submission again.** Client-side validation is for the user, not for trust.
 - **A hidden field is not access control.** Hiding a field changes what the user sees, not what a client can send.
 
-There is also a temporary caveat. Until `toPayload()` arrives (RF-10), `(submitted)` emits the raw model, and that model still contains the values of hidden fields.
+There is also a temporary caveat. Until `toPayload()` arrives (RF-09), `(submitted)` emits the raw model, and that model still contains the values of hidden fields.
 
 More in [Quality and security](docs/quality.md#security).
 
@@ -223,10 +223,10 @@ The project is delivered in stages. Stage 3, the first public demo, is the targe
 | Stage | Scope                                                                                    | Status           |
 | ----- | ---------------------------------------------------------------------------------------- | ---------------- |
 | 1     | **Foundation:** Angular 22 workspace, CI, lint, OpenSpec, `CLAUDE.md`, first ADRs        | ✅ Done          |
-| 2     | **Core:** contract, validation and compilation (RF-02 to RF-05, RF-10)                   | 🟡 RF-10 pending |
+| 2     | **Core:** contract, validation and compilation (RF-02 to RF-05, RF-09)                   | 🟡 RF-09 pending |
 | 3     | **First public demo:** five field kinds, groups, JSON editor with preview, accessibility | ✅ Done          |
 | 4     | **Comparison:** the 2022 vs 2026 document, with sources and illustrative excerpts        | ⏳ Next          |
-| 5     | **Advanced features:** RF-06 to RF-09, RF-11, RF-12                                      | ⏳ Planned       |
+| 5     | **Advanced features:** RF-06 to RF-08, RF-10, RF-11                                      | ⏳ Planned       |
 | 6     | **Publication:** npm package, documentation, an article about the reimplementation       | ⏳ Planned       |
 
 | Requirement | What it delivers                                                   | Status |
@@ -236,31 +236,30 @@ The project is delivered in stages. Stage 3, the first public demo, is the targe
 | RF-03       | Value rules with default or custom messages                        | ✅     |
 | RF-04       | Required, visibility and composite rules                           | ✅     |
 | RF-05       | Cross-field rules (`valueFrom`)                                    | ✅     |
-| RF-06       | Look up CPF, CEP and CNPJ and fill the related fields              | ⏳     |
-| RF-07       | Remote options from registered sources                             | ⏳     |
-| RF-08       | New field kinds through the public API                             | ⏳     |
-| RF-09       | Autosaved drafts                                                   | ⏳     |
-| RF-10       | A clean result: `toPayload()` without hidden or unknown fields     | ⏳     |
-| RF-11       | Reuse another group's data through a switch                        | ⏳     |
-| RF-12       | Explain each rule in the editor preview                            | ⏳     |
+| RF-06       | Remote options from registered sources                             | ⏳     |
+| RF-07       | New field kinds through the public API                             | ⏳     |
+| RF-08       | Autosaved drafts                                                   | ⏳     |
+| RF-09       | A clean result: `toPayload()` without hidden or unknown fields     | ⏳     |
+| RF-10       | Reuse another group's data through a switch                        | ⏳     |
+| RF-11       | Explain each rule in the editor preview                            | ⏳     |
 
-The next step is RF-10. Once `toPayload()` is in place, the core is complete and the submitted value no longer contains hidden fields.
+The next step is RF-09. Once `toPayload()` is in place, the core is complete and the submitted value no longer contains hidden fields.
 
 ## Documentation
 
-| Document                                               | Contents                                                                  |
-| ------------------------------------------------------ | ------------------------------------------------------------------------- |
-| [Requirements](docs/requirements.md)                   | Scope of version 1 and the twelve functional requirements                 |
-| [Validation rules](docs/validation-rules.md)           | Required, visibility, value and composite rules; messages; edge cases     |
-| [Field groups and lookups](docs/groups-and-lookups.md) | Reusing another group's data; CPF, CEP and CNPJ lookups                   |
-| [Definition contract](docs/definition-contract.md)     | The JSON format and how it is checked                                     |
-| [Architecture](docs/architecture.md)                   | Core and Angular layers, compiling and rendering, where state lives       |
-| [Quality and security](docs/quality.md)                | Goals enforced in CI and the untrusted-input rules                        |
-| [2022 vs 2026](docs/2022-vs-2026.md)                   | What changed since the original tool, and why                             |
-| [Roadmap](docs/roadmap.md)                             | Delivery stages and risks                                                 |
-| [Architecture decisions](docs/adr/README.md)           | ADRs 0001 to 0006                                                         |
-| [Specs](openspec/specs/)                               | Living specs: form definition, value rules, field states, rendering, demo |
-| [Original specification (pt-BR)](docs/spec.pt-BR.md)   | The source specification these documents come from                        |
+| Document                                             | Contents                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| [Requirements](docs/requirements.md)                 | Scope of version 1 and the twelve functional requirements                 |
+| [Validation rules](docs/validation-rules.md)         | Required, visibility, value and composite rules; messages; edge cases     |
+| [Field groups](docs/field-groups.md)                 | Reusing another group's data                                              |
+| [Definition contract](docs/definition-contract.md)   | The JSON format and how it is checked                                     |
+| [Architecture](docs/architecture.md)                 | Core and Angular layers, compiling and rendering, where state lives       |
+| [Quality and security](docs/quality.md)              | Goals enforced in CI and the untrusted-input rules                        |
+| [2022 vs 2026](docs/2022-vs-2026.md)                 | What changed since the original tool, and why                             |
+| [Roadmap](docs/roadmap.md)                           | Delivery stages and risks                                                 |
+| [Architecture decisions](docs/adr/README.md)         | ADRs 0001 to 0006                                                         |
+| [Specs](openspec/specs/)                             | Living specs: form definition, value rules, field states, rendering, demo |
+| [Original specification (pt-BR)](docs/spec.pt-BR.md) | The source specification these documents come from                        |
 
 ## Development
 

@@ -13,7 +13,7 @@ import { uniqueId } from './ids';
 
 type ValueKind = Exclude<FieldDefinition['kind'], 'group'>;
 
-/** The component for each value kind. RF-08 makes this map open to applications. */
+/** The component for each value kind. RF-07 makes this map open to applications. */
 const KINDS: Readonly<Record<ValueKind, Type<unknown>>> = {
   text: FwTextField,
   number: FwNumberField,

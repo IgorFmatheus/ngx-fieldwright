@@ -88,6 +88,6 @@ if (result.ok) {
 
 The application registers what the JSON can only name:
 
-- **Field kinds**, through the public API. A new kind provides only the control; label, hint and error come from the shared base (RF-08).
+- **Field kinds**, through the public API. A new kind provides only the control; label, hint and error come from the shared base (RF-07).
 - **Custom validators**, referenced by name with `"validator": "<name>"`.
-- **Data sources** for remote options and lookups, referenced by name, never by URL.
+- **Data sources** for remote options, referenced by name, never by URL.
